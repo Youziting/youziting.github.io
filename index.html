@@ -32,6 +32,8 @@
   .card .body { padding:10px; display:flex; flex-direction:column; gap:6px; flex:1; }
   .card h3 { margin:0; font-size:15px; line-height:1.35; }
   .card .desc { font-size:12px; color:var(--mute); white-space:pre-line; max-height:4.2em; overflow:hidden; }
+  .card .ingr { align-self:flex-start; background:none; border:0; padding:0; color:var(--pink-d); font-size:12px; text-decoration:underline; cursor:pointer; }
+  .ingr-text { white-space:pre-line; font-size:14px; line-height:1.7; background:var(--bg,#f3faff); border-radius:10px; padding:10px 12px; }
   .card .price { margin-top:auto; align-self:flex-start; background:var(--sky); color:var(--ink); font-weight:800; font-size:16px; padding:2px 10px 2px 8px; border-radius:4px; transform:rotate(-2deg); box-shadow:2px 2px 0 var(--sky-d); }
   .card .price small { font-size:11px; font-weight:600; color:var(--brown); margin-right:2px; }
   select, input, textarea { font:inherit; width:100%; padding:8px 10px; border:1px solid var(--bd); border-radius:8px; background:#fff; color:var(--ink); }
@@ -54,27 +56,103 @@
   .ci .x { background:none; border:0; color:var(--mute); font-size:18px; cursor:pointer; }
   label { display:block; font-size:13px; color:var(--mute); margin:10px 0 4px; }
   label .req { color:var(--pink-d); }
+  .storehelp { background:#f3fbff; border:1px dashed #9fd3ee; border-radius:12px; padding:10px 12px; margin:8px 0 2px; font-size:13px; }
+  .storehelp .sh-title { font-weight:700; margin-bottom:6px; }
+  .storehelp .sh-row { display:flex; gap:6px; }
+  .storehelp .sh-row input { flex:1; min-width:0; }
+  .storehelp .sh-btn { border:0; border-radius:10px; padding:0 12px; background:var(--pink); color:#fff; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .storehelp .sh-links { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; }
+  .storehelp .sh-links a, .storehelp .sh-links button { color:#1d7fb8; background:none; border:0; padding:0; font-size:13px; text-decoration:underline; cursor:pointer; }
+  .storemap iframe { width:100%; height:260px; border:0; border-radius:10px; margin-top:8px; display:block; }
+  .storehelp .sh-tip { color:var(--mute); margin-top:6px; }
   .total { text-align:right; font-size:16px; margin:12px 0; }
   .total b { color:var(--pink-d); font-size:20px; }
   .err { color:#c0392b; font-size:14px; margin:8px 0; min-height:1em; }
+  .linegate { border-radius:12px; padding:12px 14px; margin:12px 0 4px; font-size:14px; line-height:1.6; background:#eafaf0; border:1px solid #bfe9cf; }
+  .linegate.warn { background:#fff6e5; border-color:#ffd58a; }
+  .linegate b { display:block; font-size:15px; margin-bottom:4px; }
+  .linegate .lg-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .linegate .lg-btns button.btn-line { cursor:pointer; }
+  .linegate .lg-sub { background:#fff; color:#06a24a; border:1px solid #06c755; border-radius:999px; padding:8px 14px; font-size:14px; cursor:pointer; }
   .done { text-align:center; }
   .done .logo { width:72px; height:72px; border-radius:50%; }
   .done .oid { font-size:22px; font-weight:700; letter-spacing:1px; margin:8px 0; color:var(--pink-d); }
   .done .big-line { display:block; margin:16px auto 8px; font-size:17px; padding:12px 20px; max-width:320px; text-align:center; }
   .muted { color:var(--mute); font-size:13px; }
   .empty { text-align:center; color:var(--mute); padding:40px 0; }
+  .newsbar { position:sticky; top:0; z-index:8; display:flex; align-items:center; gap:8px; background:var(--pink); color:#fff; padding:9px 14px; font-size:14px; font-weight:600; cursor:pointer; box-shadow:0 2px 8px rgba(199,72,116,.25); }
+  .newsbar .ico { flex:0 0 auto; background:#fff; color:var(--pink-d); border-radius:999px; padding:1px 8px; font-size:12px; font-weight:800; }
+  .newsbar .txt { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; transition:opacity .35s; }
+  .newsbar .more { flex:0 0 auto; font-size:12px; opacity:.9; }
+  .news-list { margin:0; padding:0; list-style:none; }
+  .news-list li { padding:10px 0; border-bottom:1px dashed var(--bd); white-space:pre-line; line-height:1.6; font-size:15px; }
+  .popular { background:#fff; border:2px solid var(--yellow); border-radius:16px; padding:12px 12px 10px; margin-bottom:14px; box-shadow:0 2px 8px rgba(60,120,160,.06); }
+  .popular h2 { margin:0 0 2px; font-size:17px; font-weight:900; }
+  .popular h2 small { font-size:12px; font-weight:600; color:var(--mute); margin-left:6px; }
+  .pop-row { display:flex; gap:10px; overflow-x:auto; padding:8px 2px 4px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .pop { position:relative; flex:0 0 132px; scroll-snap-align:start; background:var(--bg); border-radius:12px; overflow:hidden; cursor:pointer; border:1px solid var(--bd); text-align:left; padding:0; font:inherit; color:inherit; }
+  .pop .img { aspect-ratio:1/1; background:var(--sky) center/cover no-repeat; }
+  .pop .nm { font-size:13px; line-height:1.3; padding:6px 8px 0; height:2.6em; overflow:hidden; box-sizing:content-box; }
+  .pop .pr { font-size:14px; font-weight:800; color:var(--pink-d); padding:2px 8px 8px; }
+  .pop .rk { position:absolute; top:6px; left:6px; background:var(--pink); color:#fff; font-size:12px; font-weight:800; border-radius:999px; padding:2px 8px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .pop .rk.r1 { background:#f5b301; } .pop .rk.r2 { background:#9aa6b2; } .pop .rk.r3 { background:#c98652; } .pop .rk.pin { background:var(--brown); }
+  .card { position:relative; }
+  .card .hot { position:absolute; top:8px; left:8px; background:#ff5a5f; color:#fff; font-size:12px; font-weight:800; border-radius:999px; padding:2px 8px; }
+  .card.flash { animation:flash 1.6s ease; }
+  @keyframes flash { 0%,60% { box-shadow:0 0 0 4px var(--pink); } 100% { box-shadow:0 2px 8px rgba(60,120,160,.08); } }
   .toast { position:fixed; left:50%; bottom:80px; transform:translateX(-50%); background:rgba(40,30,32,.85); color:#fff; padding:8px 16px; border-radius:999px; font-size:14px; display:none; z-index:20; }
+
+  :root { --red:#e31837; --red-d:#b8102a; --cblue:#005daa; }
+  header { padding:18px 16px 20px; }
+  header .ribbon { display:inline-block; background:var(--red); color:#fff; font-size:12px; font-weight:800; letter-spacing:2px; padding:3px 12px; border-radius:4px; margin-bottom:8px; box-shadow:0 2px 0 var(--red-d); }
+  header .hero { margin:6px 0 4px; font-size:25px; font-weight:900; line-height:1.3; color:var(--ink); letter-spacing:1px; }
+  header .hero em { font-style:normal; color:var(--red); }
+  header .hero-sub { margin:0 0 12px; font-size:15px; font-weight:700; color:var(--brown); }
+  header .hero-sub b { color:var(--pink-d); }
+  header .brandline { font-size:13px; color:var(--mute); margin:2px 0 10px; }
+  header .brandline b { color:var(--ink); font-size:15px; letter-spacing:2px; }
+  .flow { display:flex; align-items:stretch; justify-content:center; gap:4px; background:#fff; border-radius:16px; padding:14px 8px; margin:0 0 14px; box-shadow:0 2px 8px rgba(60,120,160,.08); border:1px solid var(--bd); }
+  .flow .st { flex:1; max-width:150px; text-align:center; }
+  .flow .ic { width:54px; height:54px; margin:0 auto 6px; border-radius:50%; background:var(--sky); display:flex; align-items:center; justify-content:center; font-size:26px; border:3px solid #fff; box-shadow:0 0 0 2px var(--sky-d); position:relative; }
+  .flow .ic i { position:absolute; top:-6px; right:-8px; background:var(--pink); color:#fff; font-style:normal; font-size:11px; font-weight:800; width:20px; height:20px; line-height:20px; border-radius:50%; }
+  .flow .st:nth-child(3) .ic { box-shadow:0 0 0 2px var(--red); }
+  .flow .st:nth-child(3) .ic i { background:var(--red); }
+  .flow .t { font-size:14px; font-weight:900; }
+  .flow .d { font-size:11px; color:var(--mute); margin-top:2px; line-height:1.35; }
+  .flow .ar { align-self:center; color:var(--sky-d); font-size:20px; font-weight:900; margin-top:-24px; }
+  .card .ctag { position:absolute; top:8px; right:8px; background:var(--red); color:#fff; font-size:10px; font-weight:800; letter-spacing:.3px; border-radius:3px; padding:1px 6px; max-width:calc(100% - 82px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .card .cmp { margin-top:auto; font-size:12px; color:var(--mute); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .card .cmp .fee { background:#fff0f2; color:var(--red); border:1px solid #ffc9d1; font-weight:800; border-radius:999px; padding:0 7px; font-size:11px; }
+  .card .price { margin-top:0; }
+  .pop .cp { font-size:11px; color:var(--mute); padding:0 8px; }
+  .pop .pr { padding-top:0; }
 </style>
 </head>
 <body>
+<div id="newsbar" class="newsbar" style="display:none" onclick="openNews()">
+  <span class="ico">最新公告</span><span class="txt" id="newsText"></span><span class="more" id="newsMore"></span>
+</div>
 <header>
   <img class="logo" src="data:image/jpeg;base64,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" alt="優尼代購">
-  <h1 id="shopName">優尼代購</h1>
-  <p class="slogan">好市多代購　歡迎詢問呦！٩( ˊᗜˋ )و</p>
-  <div class="chips"><span>🚚 每天出貨</span><span>💰 挑戰全網最低代購價</span><span>✨ 不定時更新商品</span></div>
+  <div class="brandline"><b id="shopName">優尼代購</b></div>
+  <span class="ribbon">COSTCO 好市多代購</span>
+  <p class="hero">免會員也能買 <em>Costco</em></p>
+  <p class="hero-sub">今天下單，<b>明天採購出貨</b> ٩( ˊᗜˋ )و</p>
+  <div class="chips"><span>🪪 不用辦會員卡</span><span>🚚 隔日採購・即時出貨</span><span>💰 好市多價透明對照</span></div>
 </header>
 <div class="wrap">
-  <div class="steps"><span><b>1</b>選商品</span><span><b>2</b>填資料</span><span><b>3</b>加 LINE 客服</span></div>
+  <div class="flow">
+    <div class="st"><div class="ic">📝<i>1</i></div><div class="t">線上下單</div><div class="d">選好商品<br>加 LINE 客服</div></div>
+    <div class="ar">›</div>
+    <div class="st"><div class="ic">🛒<i>2</i></div><div class="t">隔日採購</div><div class="d">小編隔天<br>到好市多買</div></div>
+    <div class="ar">›</div>
+    <div class="st"><div class="ic">📦<i>3</i></div><div class="t">即時出貨</div><div class="d">買到當天<br>馬上寄出</div></div>
+  </div>
+  <div id="popular" class="popular" style="display:none">
+    <h2>🔥 人氣商品<small id="popularSub"></small></h2>
+    <div class="pop-row" id="popRow"></div>
+  </div>
+  
   <div class="rules">
     <h2>📢 賣場注意事項<em>！！</em></h2>
     <ol>
@@ -85,7 +163,7 @@
     <div id="notice" class="notice" style="display:none"></div>
   </div>
   <div id="linebar" class="linebar" style="display:none">
-    <span>💬 下單後請加入 LINE 客服，老闆娘會跟您確認訂單</span>
+    <span>💬 下單後請加入 LINE 客服，小編會跟您確認訂單</span>
     <a id="linebarBtn" class="btn-line" href="#" target="_blank" rel="noopener">加入好友</a>
   </div>
   <div id="grid" class="grid"><div class="empty">商品載入中…</div></div>
@@ -102,11 +180,26 @@
       <h2>確認訂單</h2>
       <div id="cartList"></div>
       <div class="total">合計 <b>$<span id="sumTotal">0</span></b></div>
+      <div id="lineGate" class="linegate" style="display:none"></div>
       <label>姓名 <span class="req">*</span></label><input id="fName" autocomplete="name">
       <label>手機 <span class="req">*</span></label><input id="fPhone" type="tel" autocomplete="tel">
-      <label>LINE 名稱（方便老闆娘認出您）</label><input id="fLine">
-      <label>取貨方式</label><select id="fPickup"></select>
-      <label>地址 / 門市名稱</label><input id="fAddr">
+      <label>LINE 名稱（方便小編認出您）</label><input id="fLine">
+      <label>取貨方式</label><select id="fPickup" onchange="onPickupChange()"></select>
+      <div class="storehelp" id="storeHelp" style="display:none">
+        <div class="sh-title">📍 不知道門市名稱？查一下附近的 <span id="storeBrandName">7-ELEVEN</span></div>
+        <div class="sh-row">
+          <input id="storeArea" placeholder="輸入住家地址或路名，例：永和區中正路" onkeydown="if(event.key==='Enter'){event.preventDefault();showStoreMap();}">
+          <button type="button" class="sh-btn" onclick="showStoreMap()">看地圖</button>
+        </div>
+        <div class="storemap" id="storeMap"></div>
+        <div class="sh-links">
+          <button type="button" onclick="storeNearMe()">📡 用我現在的位置找</button>
+          <a id="storeMapBig" href="#" target="_blank" rel="noopener" style="display:none">放大地圖</a>
+          <a id="storeOfficial" href="https://emap.pcsc.com.tw/" target="_blank" rel="noopener">官方門市查詢</a>
+        </div>
+        <div class="sh-tip">點地圖上的店家可看到完整門市名稱，再把名稱填到下面 👇</div>
+      </div>
+      <label id="addrLabel">地址 / 門市名稱</label><input id="fAddr">
       <label>備註</label><textarea id="fNote" rows="2"></textarea>
       <div class="err" id="err"></div>
       <div style="display:flex; gap:10px">
@@ -125,6 +218,20 @@
       <p><button class="btn ghost" onclick="copyId()">複製訂單編號</button></p>
       <p><button class="btn" onclick="resetShop()">完成</button></p>
     </div>
+  </div>
+</div>
+<div class="modal" id="ingrModal" onclick="if(event.target===this)closeIngr()">
+  <div class="sheet">
+    <h2 id="ingrTitle"></h2>
+    <div class="ingr-text" id="ingrText"></div>
+    <p><button class="btn" style="width:100%" onclick="closeIngr()">關閉</button></p>
+  </div>
+</div>
+<div class="modal" id="newsModal" onclick="if(event.target===this)closeNews()">
+  <div class="sheet">
+    <h2>📢 最新公告</h2>
+    <ul class="news-list" id="newsList"></ul>
+    <p><button class="btn" style="width:100%" onclick="closeNews()">知道了</button></p>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -152,6 +259,79 @@ function api(method, payload) {
 var shop = null;
 var cart = []; // {id, name, option, price, qty, image}
 
+/* ======== LINE 登入（後台「設定」填了 LIFF_ID 才會啟用）======== */
+var LIFF_CAPABLE = true; // GitHub Pages 頁才能用 LINE 登入；Apps Script 頁會引導顧客到正式下單頁
+var liffReady = false, lineProfile = null, lineFriend = null, lineLoading = false;
+function lineRequired() { return !!(shop && shop.liffId); }
+function lineOk() { return !lineRequired() || (liffReady && lineProfile && lineFriend !== false); }
+function initLine() {
+  if (!lineRequired()) return;
+  $('linebar').querySelector('span').textContent = '💬 下單需用 LINE 登入並加好友，下單成功會自動傳 LINE 通知給您';
+  if (!LIFF_CAPABLE) { renderLineGate(); return; }
+  lineLoading = true; renderLineGate();
+  var s = document.createElement('script');
+  s.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js';
+  s.onload = function () {
+    liff.init({ liffId: shop.liffId }).then(function () { liffReady = true; return refreshLine(); }, function (e) { console.error(e); })
+      .then(function () { lineLoading = false; renderLineGate(); restorePending(); });
+  };
+  s.onerror = function () { lineLoading = false; renderLineGate(); };
+  document.head.appendChild(s);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && liffReady && lineProfile && lineFriend === false) refreshLine();
+  });
+}
+function refreshLine() {
+  if (!liffReady || !liff.isLoggedIn()) { lineProfile = null; renderLineGate(); return Promise.resolve(); }
+  return Promise.all([
+    liff.getProfile(),
+    liff.getFriendship().then(function (f) { return f.friendFlag; }, function () { return null; })
+  ]).then(function (r) {
+    lineProfile = r[0]; lineFriend = r[1];
+    if (lineProfile.displayName) $('fLine').value = lineProfile.displayName;
+    renderLineGate();
+  }, function (e) { console.error(e); lineProfile = null; renderLineGate(); });
+}
+function renderLineGate() {
+  var g = $('lineGate');
+  if (!lineRequired()) { g.style.display = 'none'; return; }
+  g.style.display = ''; g.className = 'linegate warn';
+  var add = shop.lineAddUrl ? '<a class="btn-line" href="' + esc(shop.lineAddUrl) + '" target="_blank" rel="noopener">＋ 加入好友</a>' : '';
+  if (!LIFF_CAPABLE) {
+    g.innerHTML = '<b>⚠️ 請改用正式下單頁</b>下單需要用 LINE 登入，這個網址無法登入 LINE。請點下面按鈕到正式下單頁（購物車要重新加一次，抱歉！）' +
+      '<div class="lg-btns"><a class="btn-line" href="https://liff.line.me/' + encodeURIComponent(shop.liffId) + '" target="_top">前往正式下單頁</a></div>';
+  } else if (lineLoading) {
+    g.innerHTML = '<b>LINE 登入準備中…</b>請稍候一下';
+  } else if (!liffReady) {
+    g.innerHTML = '<b>⚠️ LINE 登入載入失敗</b>請重新整理頁面再試一次；如果一直失敗，請直接私訊小編。';
+  } else if (!lineProfile) {
+    g.innerHTML = '<b>步驟 1：先用 LINE 登入</b>下單需要用 LINE 登入並加入我們的好友，下單成功後會自動在 LINE 傳訂單確認給您 📩' +
+      '<div class="lg-btns"><button type="button" class="btn-line" onclick="lineLogin()">用 LINE 登入</button></div>';
+  } else if (lineFriend === false) {
+    g.innerHTML = '<b>步驟 2：加入 LINE 好友</b>已登入：' + esc(lineProfile.displayName) + '。還差一步，請加入（或解除封鎖）我們的官方 LINE，加好後回到這頁就可以送出訂單。' +
+      '<div class="lg-btns">' + add + '<button type="button" class="lg-sub" onclick="refreshLine()">我加好了，重新確認</button></div>';
+  } else {
+    g.className = 'linegate';
+    g.innerHTML = '✅ 已用 LINE 登入：<strong>' + esc(lineProfile.displayName) + '</strong><br><span class="muted">下單成功會自動在 LINE 通知您</span>';
+  }
+}
+function lineLogin() {
+  try { sessionStorage.setItem('youni_pending', JSON.stringify({ cart: cart, form: formSnapshot() })); } catch (e) {}
+  liff.login({ redirectUri: location.origin + location.pathname });
+}
+function formSnapshot() {
+  var f = {}; ['fName', 'fPhone', 'fAddr', 'fNote', 'fPickup'].forEach(function (k) { f[k] = $(k).value; }); return f;
+}
+function restorePending() {
+  var p = null;
+  try { p = JSON.parse(sessionStorage.getItem('youni_pending') || 'null'); sessionStorage.removeItem('youni_pending'); } catch (e) {}
+  if (!p || !p.cart || !p.cart.length) return;
+  cart = p.cart; updateCart();
+  Object.keys(p.form || {}).forEach(function (k) { if (p.form[k]) $(k).value = p.form[k]; });
+  onPickupChange();
+  openCheckout();
+}
+
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function toast(t) { var el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { el.style.display = 'none'; }, 1600); }
@@ -170,13 +350,19 @@ function render(info) {
   if (info.lineAddUrl) { $('linebarBtn').href = info.lineAddUrl; $('linebar').style.display = 'flex'; }
   $('fPickup').innerHTML = info.pickupMethods.map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
   try { var saved = JSON.parse(localStorage.getItem('youni_customer') || '{}'); ['fName','fPhone','fLine','fAddr'].forEach(function (k) { if (saved[k]) $(k).value = saved[k]; }); if (saved.fPickup) $('fPickup').value = saved.fPickup; } catch (e) {}
+  onPickupChange();
+  initLine();
+  renderNews(info.news || []);
+  var hot = renderPopular(info);
   if (!info.products.length) { $('grid').innerHTML = '<div class="empty">目前沒有上架商品，敬請期待 💕</div>'; return; }
   $('grid').innerHTML = info.products.map(function (p, i) {
     var img = safeUrl(p.image);
-    return '<div class="card">' +
-      '<div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
+    return '<div class="card" id="card' + i + '">' + (hot[p.id] ? '<span class="hot">🔥 人氣</span>' : '') +
+      (p.brand ? '<span class="ctag">' + esc(p.brand) + '</span>' : '') + '<div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
       '<div class="body"><h3>' + esc(p.name) + '</h3>' +
       (p.description ? '<div class="desc">' + esc(p.description) + '</div>' : '') +
+      (p.ingredients ? '<button class="ingr" onclick="showIngr(' + i + ')">📋 查看成分／內容物</button>' : '') +
+      (p.costcoPrice && p.price > p.costcoPrice ? '<div class="cmp">好市多價 $' + p.costcoPrice + '<span class="fee">只加 $' + (p.price - p.costcoPrice) + '</span></div>' : '') +
       '<div class="price"><small>代購價</small>$' + p.price + '</div>' +
       (p.options.length ? '<select id="opt' + i + '"><option value="">請選擇規格</option>' + p.options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>' : '') +
       '<div class="qtyrow"><input id="qty' + i + '" type="number" min="1" value="1"><button class="btn" style="flex:1" onclick="addToCart(' + i + ')">加入</button></div>' +
@@ -184,6 +370,46 @@ function render(info) {
   }).join('');
 }
 
+function renderNews(list) {
+  clearInterval(renderNews.t);
+  if (!list.length) { $('newsbar').style.display = 'none'; return; }
+  var i = 0, el = $('newsText');
+  el.textContent = list[0];
+  $('newsMore').textContent = list.length > 1 ? '1/' + list.length + ' ›' : '›';
+  $('newsList').innerHTML = list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  $('newsbar').style.display = 'flex';
+  if (list.length > 1) renderNews.t = setInterval(function () {
+    el.style.opacity = 0;
+    setTimeout(function () { i = (i + 1) % list.length; el.textContent = list[i]; $('newsMore').textContent = (i + 1) + '/' + list.length + ' ›'; el.style.opacity = 1; }, 350);
+  }, 4000);
+}
+function openNews() { $('newsModal').classList.add('show'); }
+function closeNews() { $('newsModal').classList.remove('show'); }
+function renderPopular(info) {
+  var idx = {}, hot = {};
+  info.products.forEach(function (p, i) { idx[p.id] = i; });
+  var list = (info.popular || []).filter(function (x) { return idx[x.id] != null; });
+  if (!list.length) { $('popular').style.display = 'none'; return hot; }
+  var rank = 0;
+  $('popRow').innerHTML = list.map(function (x) {
+    var i = idx[x.id], p = info.products[i], img = safeUrl(p.image);
+    hot[x.id] = true;
+    var badge = x.pinned ? '<span class="rk pin">⭐ 推薦</span>' : (++rank, '<span class="rk r' + rank + '">' + (rank === 1 ? '👑 ' : '') + 'TOP ' + rank + '</span>');
+    return '<button class="pop" onclick="goProduct(' + i + ')">' + badge +
+      '<div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
+      '<div class="nm">' + esc(p.name) + '</div>' + (p.costcoPrice && p.price > p.costcoPrice ? '<div class="cp">好市多 $' + p.costcoPrice + '</div>' : '') + '<div class="pr">$' + p.price + '</div></button>';
+  }).join('');
+  $('popularSub').textContent = info.popularMonth ? '依 ' + info.popularMonth + '銷量排行' : '';
+  if (!rank) $('popularSub').textContent = '小編推薦';
+  $('popular').style.display = '';
+  return hot;
+}
+function goProduct(i) {
+  var c = $('card' + i);
+  if (!c) return;
+  c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
 function addToCart(i) {
   var p = shop.products[i];
   var option = p.options.length ? $('opt' + i).value : '';
@@ -211,8 +437,53 @@ function updateCart() {
 function setQty(i, v) { cart[i].qty = Math.max(1, Math.floor(Number(v) || 1)); updateCart(); }
 function removeItem(i) { cart.splice(i, 1); updateCart(); if (!cart.length) closeCheckout(); }
 
-function openCheckout() { $('err').textContent = ''; $('formView').style.display = ''; $('doneView').style.display = 'none'; $('checkout').classList.add('show'); }
+function openCheckout() { renderLineGate(); $('err').textContent = ''; $('formView').style.display = ''; $('doneView').style.display = 'none'; $('checkout').classList.add('show'); }
 function closeCheckout() { $('checkout').classList.remove('show'); }
+function showIngr(i) { var p = shop.products[i]; $('ingrTitle').textContent = p.name + '｜成分／內容物'; $('ingrText').textContent = p.ingredients; $('ingrModal').classList.add('show'); }
+function closeIngr() { $('ingrModal').classList.remove('show'); }
+
+/* ---- 超商門市地圖查詢（免費：Google 地圖嵌入，不需金鑰） ---- */
+var STORE_SITES = { '7-ELEVEN': 'https://emap.pcsc.com.tw/', '全家': 'https://www.family.com.tw/Marketing/zh/Map' };
+function storeBrand_(p) {
+  p = String(p || '');
+  if (/全家|family/i.test(p)) return '全家';
+  if (/7\s*-?\s*11|7-?eleven|小七|統一超商/i.test(p)) return '7-ELEVEN';
+  return '';
+}
+var lastStoreBrand = '';
+function onPickupChange() {
+  var b = storeBrand_($('fPickup').value);
+  $('storeHelp').style.display = b ? '' : 'none';
+  $('addrLabel').innerHTML = b ? '取貨門市名稱 <span class="req">*</span>' : '地址 / 門市名稱';
+  $('fAddr').placeholder = b === '全家' ? '例：全家 永和中正店' : b ? '例：7-11 永和門市' : '';
+  if (!b) return;
+  $('storeBrandName').textContent = b;
+  $('storeOfficial').href = STORE_SITES[b];
+  $('storeOfficial').textContent = b + ' 官方門市查詢';
+  if (b !== lastStoreBrand && $('storeMap').innerHTML) { if ($('storeArea').value.trim()) showStoreMap(); else $('storeMap').innerHTML = ''; }
+  lastStoreBrand = b;
+}
+function showStoreMap() {
+  var b = storeBrand_($('fPickup').value) || '7-ELEVEN', area = $('storeArea').value.trim();
+  if (!area) { $('storeArea').focus(); $('storeArea').placeholder = '請先輸入地址或路名喔'; return; }
+  var q = b + ' ' + area;
+  $('storeMap').innerHTML = '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=16&hl=zh-TW&output=embed"></iframe>';
+  $('storeMapBig').href = 'https://www.google.com/maps/search/' + encodeURIComponent(q);
+  $('storeMapBig').style.display = '';
+}
+function storeNearMe() {
+  var b = storeBrand_($('fPickup').value) || '7-ELEVEN';
+  var fallback = function () { window.open('https://www.google.com/maps/search/' + encodeURIComponent(b + ' 附近'), '_blank'); };
+  if (!navigator.geolocation) return fallback();
+  var done = false, t = setTimeout(function () { if (!done) { done = true; fallback(); } }, 8000);
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    if (done) return; done = true; clearTimeout(t);
+    var ll = pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5);
+    $('storeMap').innerHTML = '<iframe loading="lazy" src="https://maps.google.com/maps?q=' + encodeURIComponent(b + ' near ' + ll) + '&z=16&hl=zh-TW&output=embed"></iframe>';
+    $('storeMapBig').href = 'https://www.google.com/maps/search/' + encodeURIComponent(b) + '/@' + ll + ',16z';
+    $('storeMapBig').style.display = '';
+  }, function () { if (!done) { done = true; clearTimeout(t); fallback(); } }, { timeout: 7000 });
+}
 
 function submitOrder() {
   var order = {
@@ -222,19 +493,24 @@ function submitOrder() {
   };
   if (!order.name) { $('err').textContent = '請填寫姓名'; return; }
   if (!/^[0-9+\-\s()]{8,}$/.test(order.phone)) { $('err').textContent = '請填寫正確的手機號碼'; return; }
+  if (!lineOk()) { $('err').textContent = LIFF_CAPABLE ? '請先完成上方的 LINE 登入／加好友' : '請點上方按鈕到正式下單頁'; $('lineGate').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (lineRequired()) order.lineAccessToken = liff.getAccessToken();
+  if (storeBrand_(order.pickup) && !order.address) { $('err').textContent = '請填寫取貨門市名稱（可用上方地圖查詢）'; $('fAddr').focus(); return; }
   try { localStorage.setItem('youni_customer', JSON.stringify({ fName: order.name, fPhone: order.phone, fLine: order.lineName, fAddr: order.address, fPickup: order.pickup })); } catch (e) {}
   $('submitBtn').disabled = true; $('submitBtn').textContent = '送出中…'; $('err').textContent = '';
   api('POST', { action: 'placeOrder', order: order }).then(function (res) {
     $('submitBtn').disabled = false; $('submitBtn').textContent = '送出訂單';
     cart = []; updateCart(); $('fNote').value = '';
     $('doneId').textContent = res.orderId; $('doneTotal').textContent = res.total;
-    $('doneMsg').textContent = shop.doneMessage || '';
+    $('doneMsg').textContent = (res.customerNotified ? '📩 訂單確認已傳到您的 LINE，請到 LINE 查看！\n' : '') + (lineRequired() ? '' : (shop.doneMessage || ''));
+    $('doneLine').textContent = lineRequired() ? '💬 打開 LINE 聊天室' : '＋ 加入 LINE 客服';
     if (res.lineAddUrl) { $('doneLine').href = res.lineAddUrl; $('doneLine').style.display = ''; $('doneLineId').textContent = 'LINE ID：' + res.lineId; }
     else { $('doneLine').style.display = 'none'; }
     $('formView').style.display = 'none'; $('doneView').style.display = '';
   }, function (e) {
     $('submitBtn').disabled = false; $('submitBtn').textContent = '送出訂單';
     $('err').textContent = e.message;
+    if (lineRequired() && /好友|登入/.test(e.message)) refreshLine();
   });
 }
 
