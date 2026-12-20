@@ -170,47 +170,175 @@
   .finder .st.on { border-color:var(--pink); background:#fff0f5; }
   .finder .msg { font-size:13px; color:var(--mute); }
   .pop .pr { padding-top:0; }
+
+  /* ===== 2026-12-20 改版：功能列／公告／新品／查詢／訂單狀態／關於賣場 ===== */
+  .tabs { position:sticky; top:0; z-index:8; display:flex; background:#fff; border-bottom:1px solid var(--bd); box-shadow:0 2px 8px rgba(60,120,160,.08); }
+  .tabs button { flex:1; border:0; background:none; padding:9px 2px 7px; font:inherit; font-size:13px; font-weight:700; color:var(--mute); cursor:pointer; border-bottom:3px solid transparent; position:relative; line-height:1.25; }
+  .tabs button i { display:block; font-style:normal; font-size:19px; }
+  .tabs button.on { color:var(--pink-d); border-bottom-color:var(--pink); }
+  .tabs button .bd { position:absolute; top:4px; left:calc(50% + 8px); background:var(--red); color:#fff; font-size:10px; font-weight:800; min-width:16px; height:16px; line-height:16px; border-radius:8px; padding:0 4px; }
+  .view { display:none; } .view.on { display:block; }
+  .sec { background:#fff; border:1px solid var(--bd); border-radius:16px; padding:12px; margin-bottom:14px; box-shadow:0 2px 8px rgba(60,120,160,.06); }
+  .sec > h2 { margin:0 0 8px; font-size:17px; font-weight:900; }
+  .sec > h2 small { font-size:12px; font-weight:600; color:var(--mute); margin-left:6px; }
+  .news-box { border:2px solid #ffd3e1; background:#fff8fb; }
+  .news-box ul { margin:0; padding:0; list-style:none; }
+  .news-box li { padding:7px 0 7px 18px; border-bottom:1px dashed #ffd3e1; position:relative; white-space:pre-line; line-height:1.6; font-size:14px; }
+  .news-box li:last-child { border-bottom:0; padding-bottom:0; }
+  .news-box li::before { content:'●'; position:absolute; left:2px; top:7px; color:var(--pink); font-size:10px; }
+  .gift { display:flex; align-items:center; gap:10px; background:linear-gradient(90deg,#fff6d6,#ffe9f1); border:1px solid #ffd9a0; border-radius:12px; padding:9px 12px; margin-bottom:14px; font-size:13px; line-height:1.5; cursor:pointer; }
+  .gift b { color:var(--red); font-size:15px; }
+  .gift .gi { font-size:24px; }
+  .newarr { border:2px solid #cdeefd; }
+  .pop .rk.new { background:#1aa3e8; }
+  .card .newtag { position:absolute; top:8px; left:8px; background:#1aa3e8; color:#fff; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; z-index:1; }
+  .card .hot + .newtag { top:34px; }
+  .search { display:flex; gap:8px; margin-bottom:8px; }
+  .search .sbox { flex:1; position:relative; }
+  .search .sbox input { padding-left:34px; border-radius:999px; height:40px; }
+  .search .sbox::before { content:'🔍'; position:absolute; left:12px; top:10px; font-size:15px; }
+  .search select { width:auto; border-radius:999px; height:40px; font-size:13px; }
+  .chipsel { display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .chipsel::-webkit-scrollbar { display:none; }
+  .chipsel button { flex:0 0 auto; border:1px solid var(--bd); background:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; color:var(--ink); cursor:pointer; }
+  .chipsel button.on { background:var(--pink); border-color:var(--pink); color:#fff; font-weight:700; }
+  .resinfo { font-size:12px; color:var(--mute); margin:-2px 0 8px; }
+  .card .tags { display:flex; flex-wrap:wrap; gap:4px; }
+  .card .tags span { font-size:10px; color:#1d7fb8; background:#eaf6fd; border-radius:4px; padding:0 5px; }
+  /* 訂單狀態 */
+  .ok-tip { background:#eafaf0; border:1px solid #bfe9cf; border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.6; margin-bottom:12px; }
+  .ord { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:12px; margin-bottom:12px; }
+  .ord .oh { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .ord .oh b { font-size:16px; letter-spacing:.5px; }
+  .ord .oh .t { font-size:12px; color:var(--mute); margin-left:auto; }
+  .ost { display:inline-block; font-size:12px; font-weight:800; border-radius:999px; padding:2px 10px; color:#fff; background:#f0a020; }
+  .ost.s2 { background:#1aa3e8; } .ost.s3 { background:#06c755; } .ost.x { background:#9aa4ab; }
+  .track { display:flex; align-items:center; margin:10px 2px 8px; }
+  .track .dot { flex:0 0 auto; text-align:center; font-size:11px; color:var(--mute); width:64px; }
+  .track .dot i { display:block; width:22px; height:22px; margin:0 auto 3px; border-radius:50%; background:#e3ecf1; color:#fff; font-style:normal; font-size:12px; line-height:22px; font-weight:800; }
+  .track .dot.on { color:var(--ink); font-weight:700; } .track .dot.on i { background:var(--pink); }
+  .track .bar { flex:1; height:3px; background:#e3ecf1; margin-top:-16px; } .track .bar.on { background:var(--pink); }
+  .ord ul { margin:6px 0; padding:0 0 0 18px; font-size:14px; line-height:1.6; }
+  .ord .sum { font-size:13px; color:var(--mute); text-align:right; }
+  .ord .sum b { color:var(--pink-d); font-size:16px; }
+  .ord .meta { font-size:12px; color:var(--mute); margin-top:4px; }
+  .lookup .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .lookup .row input { flex:1; min-width:130px; }
+  .coupon { display:flex; align-items:center; gap:12px; border:2px dashed #f5a623; background:#fffaf0; border-radius:14px; padding:10px 14px; margin-bottom:12px; }
+  .coupon .amt { font-size:26px; font-weight:900; color:var(--red); white-space:nowrap; }
+  .coupon .d { font-size:13px; line-height:1.5; flex:1; }
+  .coupon.used { opacity:.55; filter:grayscale(1); }
+  /* 結帳金額 */
+  .fees { margin:10px 0 0; font-size:14px; }
+  .fees .fr { display:flex; justify-content:space-between; padding:3px 0; color:var(--mute); }
+  .fees .fr.cp { color:var(--red); }
+  .usecp { display:flex; align-items:center; gap:8px; background:#fffaf0; border:1px solid #ffd9a0; border-radius:10px; padding:8px 10px; margin:8px 0 0; font-size:14px; color:var(--ink); cursor:pointer; }
+  .usecp input { width:auto; }
+  /* 關於賣場 */
+  .about ol, .about ul { margin:0; padding-left:20px; line-height:1.8; font-size:14px; }
+  .about p { margin:4px 0; font-size:14px; line-height:1.7; }
+  .info-list { list-style:none; padding:0 !important; }
+  .info-list li { padding:6px 0; border-bottom:1px dashed var(--bd); }
+  .info-list li:last-child { border-bottom:0; }
+  .social { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .social a { display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; color:#fff; font-weight:800; font-size:14px; border-radius:12px; padding:10px 4px; }
+  .social a small { font-size:11px; font-weight:600; opacity:.9; }
+  .social .ln { background:#06c755; } .social .fb { background:#1877f2; } .social .ig { background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4); }
+  .donebox { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px dashed var(--bd); font-size:13px; color:var(--mute); }
+  .donebox .btn { background:#06c755; padding:8px 18px; }
+  .done .cpnew { background:#fffaf0; border:2px dashed #f5a623; border-radius:12px; padding:10px; margin:10px 0; font-size:14px; }
 </style>
 </head>
 <body>
-<div id="newsbar" class="newsbar" style="display:none" onclick="openNews()">
-  <span class="ico">最新公告</span><span class="txt" id="newsText"></span><span class="more" id="newsMore"></span>
-</div>
 <header>
   <img class="logo" src="data:image/jpeg;base64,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" alt="優尼代購">
   <div class="brandline"><b id="shopName">優尼代購</b></div>
   <span class="ribbon">COSTCO 好市多優良代購</span>
   <p class="hero">免會員也能買 <em>Costco</em></p>
-  <p class="hero-sub">今天下單，<b>明天採購出貨</b> ٩( ˊᗜˋ )و</p>
-  <div class="chips"><span>🪪 不用辦會員卡</span><span>🚚 隔日採購・即時出貨</span><span>💰 價格透明・比原價划算</span></div>
 </header>
+<nav class="tabs" id="tabs">
+  <button type="button" data-v="home" class="on" onclick="showView('home')"><i>🏠</i>首頁</button>
+  <button type="button" data-v="status" onclick="showView('status')"><i>📦</i>訂單狀態<span class="bd" id="activeBadge" style="display:none"></span></button>
+  <button type="button" data-v="history" onclick="showView('history')"><i>🧾</i>訂單紀錄</button>
+  <button type="button" data-v="about" onclick="showView('about')"><i>🏪</i>關於賣場</button>
+</nav>
 <div class="wrap">
-  <div class="flow">
-    <div class="st"><div class="ic">📝<i>1</i></div><div class="t">線上下單</div><div class="d">選好商品<br>加 LINE 客服</div></div>
-    <div class="ar">›</div>
-    <div class="st"><div class="ic">🛒<i>2</i></div><div class="t">隔日採購</div><div class="d">小編隔天<br>到好市多買</div></div>
-    <div class="ar">›</div>
-    <div class="st"><div class="ic">📦<i>3</i></div><div class="t">即時出貨</div><div class="d">買到當天<br>馬上寄出</div></div>
+ <div class="view on" id="v-home">
+  <div id="newsSec" class="sec news-box" style="display:none">
+    <h2>📢 最新公告</h2>
+    <ul id="newsList"></ul>
+  </div>
+  <div id="giftBar" class="gift" style="display:none" onclick="showView('about')">
+    <span class="gi">🎁</span><span>新朋友加入 LINE 好友並完成第一次下單，送 <b>$<span id="giftAmt">20</span> 折價券</b>，第二次下單就能折抵！</span>
   </div>
   <div id="popular" class="popular" style="display:none">
     <h2>🔥 人氣商品<small id="popularSub"></small></h2>
     <div class="pop-row" id="popRow"></div>
   </div>
-  
-  <div class="rules">
-    <h2>📢 賣場注意事項<em>！！</em></h2>
+  <div id="newArr" class="popular newarr" style="display:none">
+    <h2>✨ 新品上架<small>小編最新上架</small></h2>
+    <div class="pop-row" id="newRow"></div>
+  </div>
+  <div class="sec" id="allSec">
+    <h2>🛍️ 商品查詢</h2>
+    <div class="search">
+      <div class="sbox"><input id="q" type="search" placeholder="搜尋商品名稱、品牌…" oninput="applyFilter()" enterkeyhint="search"></div>
+      <select id="sortSel" onchange="applyFilter()">
+        <option value="">預設排序</option><option value="new">最新上架</option><option value="low">價格低→高</option><option value="high">價格高→低</option>
+      </select>
+    </div>
+    <div class="chipsel" id="tagChips" style="display:none"></div>
+    <div class="resinfo" id="resInfo"></div>
+    <div id="grid" class="grid"><div class="empty">商品載入中…</div></div>
+  </div>
+ </div>
+
+ <div class="view" id="v-status">
+  <div class="ok-tip">✅ 下單後，這裡出現您的訂單（<b>確認中／已出貨／完成訂單</b>）就表示<b>下單成功</b>囉！取貨確認沒問題後請按「完成訂單」。不用另外傳訊息，有其他問題再到 <a id="statusLine" href="#" target="_blank" rel="noopener">LINE 客服</a> 詢問就可以。</div>
+  <div id="couponBox"></div>
+  <div id="statusList"></div>
+ </div>
+
+ <div class="view" id="v-history">
+  <div id="historyList"></div>
+ </div>
+
+ <div class="view about" id="v-about">
+  <div class="sec">
+    <h2>📢 賣場注意事項</h2>
     <ol>
       <li>下單前請三思，千萬不要棄單 🚫 以免被加入黑名單</li>
       <li>代購性質不接受 7 天鑑賞期退換貨喲！</li>
       <li>遇到缺貨問題會直接退單或退款</li>
+      <li>下單後到「<a href="#" onclick="showView('status');return false">訂單狀態</a>」看到您的訂單（確認中／已出貨／完成訂單）就表示<b>下單成功</b>；有其他問題才需要到 LINE 客服詢問</li>
+      <li>每筆訂單運費 <b>$<span class="shipAmt">50</span></b></li>
     </ol>
-    <div id="notice" class="notice" style="display:none"></div>
+    <div id="notice" class="notice" style="display:none;margin-top:6px"></div>
   </div>
-  <div id="linebar" class="linebar" style="display:none">
-    <span>💬 下單後請加入 LINE 客服，小編會跟您確認訂單</span>
-    <a id="linebarBtn" class="btn-line" href="#" target="_blank" rel="noopener">加入好友</a>
+  <div class="sec" id="giftSec">
+    <h2>🎁 LINE 新會員好禮</h2>
+    <p>第一次在優尼下單的新朋友，加入優尼的 LINE 官方帳號並完成第一次下單後，就送您一張 <b style="color:var(--red)">$<span class="cpAmt">20</span> 折價券</b>！</p>
+    <ul>
+      <li>第二次下單時自動折抵（結帳時會看到）</li>
+      <li>限全新顧客，每人只能獲得一次</li>
+      <li>可以在「訂單狀態」查看您的折價券</li>
+    </ul>
   </div>
-  <div id="grid" class="grid"><div class="empty">商品載入中…</div></div>
+  <div class="sec">
+    <h2>🏪 賣場資訊</h2>
+    <ul class="info-list">
+      <li>🧾 本賣場有開立免用統一發票　統編：<b>49925866</b></li>
+      <li>🚫 代購商品不接受 7 天鑑賞期退換貨！</li>
+      <li>🛒 專賣好事多代購，歡迎詢問</li>
+      <li>💬 歡迎加入官方 LINE，有問題都可以問小編</li>
+    </ul>
+    <div class="social">
+      <a class="ln" href="https://tr.ee/OVKr9SFGj-" target="_blank" rel="noopener">LINE<small>加入官方賴</small></a>
+      <a class="fb" href="https://www.facebook.com/61558825130226/" target="_blank" rel="noopener">Facebook<small>粉絲專頁</small></a>
+      <a class="ig" href="https://www.instagram.com/costco_you.ni?lqvp=ZWh2YjR1aTF1dWpv" target="_blank" rel="noopener">Instagram<small>costco_you.ni</small></a>
+    </div>
+  </div>
+ </div>
 </div>
 
 <div class="cartbar">
@@ -223,6 +351,12 @@
     <div id="formView">
       <h2>確認訂單</h2>
       <div id="cartList"></div>
+      <div class="fees">
+        <div class="fr"><span>商品小計</span><span>$<span id="sumSub">0</span></span></div>
+        <div class="fr" id="shipRow"><span>運費</span><span>$<span id="sumShip">0</span></span></div>
+        <label class="usecp" id="useCpRow" style="display:none"><input type="checkbox" id="useCp" checked onchange="updateCart()"><span>🎁 使用 $<b id="cpAmtUse">20</b> 新會員折價券</span></label>
+        <div class="fr cp" id="cpRow" style="display:none"><span>折價券</span><span>−$<span id="sumCp">0</span></span></div>
+      </div>
       <div class="total">合計 <b>$<span id="sumTotal">0</span></b></div>
       <div id="lineGate" class="linegate" style="display:none"></div>
       <label>姓名 <span class="req">*</span></label><input id="fName" autocomplete="name">
@@ -250,11 +384,12 @@
       <div class="muted">您的訂單編號</div>
       <div class="oid" id="doneId"></div>
       <div>合計 $<span id="doneTotal"></span></div>
+      <div id="doneCoupon" class="cpnew" style="display:none"></div>
       <p id="doneMsg" class="muted" style="white-space:pre-line"></p>
+      <p><button class="btn" style="min-width:220px" onclick="resetShop();showView('status')">📦 查看訂單狀態</button></p>
       <a id="doneLine" class="btn-line big-line" href="#" target="_blank" rel="noopener">＋ 加入 LINE 客服</a>
       <div class="muted" id="doneLineId"></div>
-      <p><button class="btn ghost" onclick="copyId()">複製訂單編號</button></p>
-      <p><button class="btn" onclick="resetShop()">完成</button></p>
+      <p><button class="btn ghost" onclick="copyId()">複製訂單編號</button> <button class="btn ghost" onclick="resetShop()">繼續逛</button></p>
     </div>
   </div>
 </div>
@@ -262,13 +397,6 @@
   <div class="sheet" id="detailSheet"></div>
 </div>
 <div class="zoom" id="zoom" onclick="closeZoom()"><button type="button" onclick="closeZoom()">×</button><img id="zoomImg" alt=""></div>
-<div class="modal" id="newsModal" onclick="if(event.target===this)closeNews()">
-  <div class="sheet">
-    <h2>📢 最新公告</h2>
-    <ul class="news-list" id="newsList"></ul>
-    <p><button class="btn" style="width:100%" onclick="closeNews()">知道了</button></p>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -301,7 +429,6 @@ function lineRequired() { return !!(shop && shop.liffId); }
 function lineOk() { return !lineRequired() || (liffReady && lineProfile && lineFriend !== false); }
 function initLine() {
   if (!lineRequired()) return;
-  $('linebar').querySelector('span').textContent = '💬 下單需用 LINE 登入並加好友，下單成功會自動傳 LINE 通知給您';
   if (!LIFF_CAPABLE) { renderLineGate(); return; }
   lineLoading = true; renderLineGate();
   var s = document.createElement('script');
@@ -324,6 +451,7 @@ function refreshLine() {
   ]).then(function (r) {
     lineProfile = r[0]; lineFriend = r[1];
     renderLineGate();
+    loadMyOrders();
   }, function (e) { console.error(e); lineProfile = null; renderLineGate(); });
 }
 function renderLineGate() {
@@ -349,8 +477,8 @@ function renderLineGate() {
     g.innerHTML = '✅ 已用 LINE 登入：<strong>' + esc(lineProfile.displayName) + '</strong>';
   }
 }
-function lineLogin() {
-  try { sessionStorage.setItem('youni_pending', JSON.stringify({ cart: cart, form: formSnapshot() })); } catch (e) {}
+function lineLogin(toView) {
+  try { sessionStorage.setItem('youni_pending', JSON.stringify({ cart: cart, form: formSnapshot(), view: toView || '' })); } catch (e) {}
   liff.login({ redirectUri: location.origin + location.pathname });
 }
 function formSnapshot() {
@@ -359,6 +487,7 @@ function formSnapshot() {
 function restorePending() {
   var p = null;
   try { p = JSON.parse(sessionStorage.getItem('youni_pending') || 'null'); sessionStorage.removeItem('youni_pending'); } catch (e) {}
+  if (p && p.view) { showView(p.view); return; }
   if (!p || !p.cart || !p.cart.length) return;
   cart = p.cart; updateCart();
   Object.keys(p.form || {}).forEach(function (k) { if (p.form[k]) $(k).value = p.form[k]; });
@@ -381,27 +510,78 @@ function render(info) {
   shop = info;
   if (info.shopName) { document.title = info.shopName; $('shopName').textContent = info.shopName; }
   if (info.notice) { $('notice').textContent = info.notice; $('notice').style.display = 'block'; }
-  if (info.lineAddUrl) { $('linebarBtn').href = info.lineAddUrl; $('linebar').style.display = 'flex'; }
+  if (info.lineAddUrl) $('statusLine').href = info.lineAddUrl;
+  setAll('.shipAmt', shipFee());
+  setAll('.cpAmt', info.couponAmount || 0);
+  $('giftAmt').textContent = info.couponAmount || 0;
+  $('giftBar').style.display = info.couponAmount > 0 && lineRequired() ? '' : 'none';
+  $('giftSec').style.display = info.couponAmount > 0 && lineRequired() ? '' : 'none';
+  if (!shipFee()) $('shipRow').style.display = 'none';
   $('fPickup').innerHTML = info.pickupMethods.map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
   try { var saved = JSON.parse(localStorage.getItem('youni_customer') || '{}'); ['fName','fPhone','fAddr'].forEach(function (k) { if (saved[k]) $(k).value = saved[k]; }); if (saved.fPickup) $('fPickup').value = saved.fPickup; } catch (e) {}
   onPickupChange();
   initLine();
   renderNews(info.news || []);
-  var hot = renderPopular(info);
+  hotIds = renderPopular(info);
+  newIds = renderNewArrivals(info);
+  renderTagChips(info.products);
+  updateCart();
+  renderOrdersView();
   if (!info.products.length) { $('grid').innerHTML = '<div class="empty">目前沒有上架商品，敬請期待 💕</div>'; return; }
-  $('grid').innerHTML = info.products.map(function (p, i) {
+  applyFilter();
+  openFromHash();
+}
+
+/* ---- 商品查詢／篩選 ---- */
+var hotIds = {}, newIds = {}, activeTag = '';
+function renderTagChips(products) {
+  var count = {};
+  products.forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
+  var tags = Object.keys(count).sort(function (a, b) { return count[b] - count[a]; });
+  if (!tags.length) { $('tagChips').style.display = 'none'; return; }
+  $('tagChips').style.display = '';
+  $('tagChips').innerHTML = ['全部'].concat(tags).map(function (t, k) {
+    var v = k ? t : '';
+    return '<button type="button" class="' + (v === activeTag ? 'on' : '') + '" data-t="' + esc(v) + '" onclick="pickTag(this.dataset.t)">' + esc(t) + (k ? '' : '') + '</button>';
+  }).join('');
+}
+function pickTag(t) {
+  activeTag = activeTag === t ? '' : t;
+  Array.prototype.forEach.call($('tagChips').children, function (b) { b.classList.toggle('on', b.dataset.t === activeTag); });
+  applyFilter();
+}
+function applyFilter() {
+  if (!shop) return;
+  var q = $('q').value.trim().toLowerCase(), sort = $('sortSel').value;
+  var words = q.split(/\s+/).filter(Boolean);
+  var list = shop.products.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) {
+    var p = x.p;
+    if (activeTag && (p.tags || []).indexOf(activeTag) < 0) return false;
+    if (!words.length) return true;
+    var hay = [p.name, p.brand, (p.tags || []).join(' '), p.description].join(' ').toLowerCase();
+    return words.every(function (w) { return hay.indexOf(w) >= 0; });
+  });
+  if (sort === 'low') list.sort(function (a, b) { return a.p.price - b.p.price; });
+  else if (sort === 'high') list.sort(function (a, b) { return b.p.price - a.p.price; });
+  else if (sort === 'new') list.sort(function (a, b) { return (b.p.created || 0) - (a.p.created || 0); });
+  var filtered = words.length || activeTag;
+  $('resInfo').textContent = filtered ? '找到 ' + list.length + ' 個商品' + (activeTag ? '（分類：' + activeTag + '）' : '') : '共 ' + list.length + ' 個商品';
+  $('grid').innerHTML = list.length ? list.map(function (x) { return cardHtml(x.p, x.i); }).join('') :
+    '<div class="empty">找不到符合的商品 🥲<br><button class="btn ghost" style="margin-top:10px" onclick="clearFilter()">清除搜尋條件</button></div>';
+}
+function clearFilter() { $('q').value = ''; $('sortSel').value = ''; activeTag = ''; renderTagChips(shop.products); applyFilter(); }
+function cardHtml(p, i) {
     var imgs = imagesOf(p), img = imgs[0] || '';
-    return '<div class="card" id="card' + i + '" onclick="openDetail(' + i + ')">' + (hot[p.id] ? '<span class="hot">🔥 人氣</span>' : '') +
+    return '<div class="card" id="card' + i + '" onclick="openDetail(' + i + ')">' + (hotIds[p.id] ? '<span class="hot">🔥 人氣</span>' : '') + (newIds[p.id] ? '<span class="newtag">NEW</span>' : '') +
       '<div class="imgwrap"><div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
       (imgs.length > 1 ? '<span class="nimg">📷 ' + imgs.length + '</span>' : '') + '</div>' +
       '<div class="body"><h3>' + esc(p.name) + '</h3>' +
       (hasOrig(p) ? '<div class="cmp"><s>原價 $' + p.costcoPrice + '</s><span class="fee">省 $' + (p.costcoPrice - p.price) + '</span></div>' : '') +
       '<div class="price"><small>代購價</small>$' + p.price + '</div>' +
+      ((p.tags || []).length ? '<div class="tags">' + p.tags.slice(0, 3).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '<span class="more">查看詳情 ›</span>' +
       '<button class="btn add" onclick="event.stopPropagation();quickAdd(' + i + ')">' + (p.options.length ? '選規格' : '加入購物車') + '</button>' +
       '</div></div>';
-  }).join('');
-  openFromHash();
 }
 
 /* ---- 商品詳情 ---- */
@@ -469,20 +649,25 @@ function quickAdd(i) {
 }
 
 function renderNews(list) {
-  clearInterval(renderNews.t);
-  if (!list.length) { $('newsbar').style.display = 'none'; return; }
-  var i = 0, el = $('newsText');
-  el.textContent = list[0];
-  $('newsMore').textContent = list.length > 1 ? '1/' + list.length + ' ›' : '›';
+  if (!list.length) { $('newsSec').style.display = 'none'; return; }
   $('newsList').innerHTML = list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-  $('newsbar').style.display = 'flex';
-  if (list.length > 1) renderNews.t = setInterval(function () {
-    el.style.opacity = 0;
-    setTimeout(function () { i = (i + 1) % list.length; el.textContent = list[i]; $('newsMore').textContent = (i + 1) + '/' + list.length + ' ›'; el.style.opacity = 1; }, 350);
-  }, 4000);
+  $('newsSec').style.display = '';
 }
-function openNews() { $('newsModal').classList.add('show'); }
-function closeNews() { $('newsModal').classList.remove('show'); }
+function renderNewArrivals(info) {
+  var idx = {}, out = {};
+  info.products.forEach(function (p, i) { idx[p.id] = i; });
+  var list = (info.newArrivals || []).filter(function (x) { return idx[x.id] != null; });
+  if (!list.length) { $('newArr').style.display = 'none'; return out; }
+  $('newRow').innerHTML = list.map(function (x) {
+    var i = idx[x.id], p = info.products[i], img = imagesOf(p)[0] || '';
+    out[x.id] = true;
+    return '<button class="pop" onclick="openDetail(' + i + ')"><span class="rk new">' + (x.pinned ? '⭐ 小編推' : 'NEW') + '</span>' +
+      '<div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
+      '<div class="nm">' + esc(p.name) + '</div>' + (hasOrig(p) ? '<div class="cp"><s>原價 $' + p.costcoPrice + '</s></div>' : '') + '<div class="pr">$' + p.price + '</div></button>';
+  }).join('');
+  $('newArr').style.display = '';
+  return out;
+}
 function renderPopular(info) {
   var idx = {}, hot = {};
   info.products.forEach(function (p, i) { idx[p.id] = i; });
@@ -509,11 +694,21 @@ function addItem(p, option, qty) {
   toast('已加入購物車');
 }
 
+function shipFee() { return shop ? Number(shop.shippingFee) || 0 : 0; }
+function couponUsable() { return !!(my.coupon && my.coupon.usable); }
 function updateCart() {
   var n = 0, t = 0;
   cart.forEach(function (c) { n += c.qty; t += c.qty * c.price; });
-  $('cartCount').textContent = n; $('cartTotal').textContent = t; $('sumTotal').textContent = t;
+  var ship = n ? shipFee() : 0;
+  var cp = n && couponUsable() && $('useCp').checked ? Math.min(my.coupon.amount, t) : 0;
+  $('cartCount').textContent = n; $('cartTotal').textContent = n ? t + ship - cp : 0;
+  $('sumSub').textContent = t; $('sumShip').textContent = ship;
+  $('useCpRow').style.display = couponUsable() ? '' : 'none';
+  if (couponUsable()) $('cpAmtUse').textContent = my.coupon.amount;
+  $('cpRow').style.display = cp ? '' : 'none'; $('sumCp').textContent = cp;
+  $('sumTotal').textContent = t + ship - cp;
   $('checkoutBtn').disabled = !n;
+  syncCartbar();
   $('cartList').innerHTML = cart.map(function (c, i) {
     return '<div class="ci"><div class="n">' + esc(c.name) + (c.option ? '<br><span class="muted">' + esc(c.option) + '</span>' : '') + '</div>' +
       '<input type="number" min="1" value="' + c.qty + '" style="width:60px;text-align:center" onchange="setQty(' + i + ', this.value)">' +
@@ -588,7 +783,8 @@ function submitOrder() {
   var order = {
     name: $('fName').value.trim(), phone: $('fPhone').value.trim(),
     pickup: $('fPickup').value, address: $('fAddr').value.trim(), note: $('fNote').value.trim(),
-    items: cart.map(function (c) { return { id: c.id, option: c.option, qty: c.qty }; })
+    items: cart.map(function (c) { return { id: c.id, option: c.option, qty: c.qty }; }),
+    useCoupon: couponUsable() ? $('useCp').checked : true
   };
   if (!order.name) { $('err').textContent = '請填寫姓名'; return; }
   if (!/^[0-9+\-\s()]{8,}$/.test(order.phone)) { $('err').textContent = '請填寫正確的手機號碼'; return; }
@@ -600,9 +796,17 @@ function submitOrder() {
   api('POST', { action: 'placeOrder', order: order }).then(function (res) {
     $('submitBtn').disabled = false; $('submitBtn').textContent = '送出訂單';
     cart = []; updateCart(); $('fNote').value = '';
-    $('doneId').textContent = res.orderId; $('doneTotal').textContent = res.total;
-    $('doneMsg').textContent = (res.customerNotified ? '📩 訂單確認已傳到您的 LINE，請到 LINE 查看！\n' : '') + (lineRequired() ? '' : (shop.doneMessage || ''));
-    $('doneLine').textContent = lineRequired() ? '💬 打開 LINE 聊天室' : '＋ 加入 LINE 客服';
+    $('doneId').textContent = res.orderId; $('doneTotal').textContent = res.total +
+      (res.shipping || res.discount ? '（含運費 $' + (res.shipping || 0) + (res.discount ? '，折價券 −$' + res.discount : '') + '）' : '');
+    rememberOrder(res.orderId, order.phone);
+    if (res.discount && my.coupon) { my.coupon.usable = false; my.coupon.used = true; }
+    if (res.couponEarned) my.coupon = { amount: res.couponEarned, usable: true, used: false };
+    $('doneCoupon').style.display = res.couponEarned ? '' : 'none';
+    $('doneCoupon').innerHTML = '🎁 恭喜獲得 <b style="color:var(--red)">$' + (res.couponEarned || 0) + ' 新會員折價券</b>！<br>下次下單會自動折抵（每人限一次）';
+    $('doneMsg').textContent = (res.customerNotified ? '📩 訂單明細已傳到您的 LINE\n' : '') +
+      (shop.doneMessage || '到「訂單狀態」看到您的訂單（確認中／已出貨／完成訂單）就表示下單成功囉！有其他問題再到 LINE 客服詢問。');
+    loadMyOrders();
+    $('doneLine').textContent = '💬 有問題再找 LINE 客服';
     if (res.lineAddUrl) { $('doneLine').href = res.lineAddUrl; $('doneLine').style.display = ''; $('doneLineId').textContent = 'LINE ID：' + res.lineId; }
     else { $('doneLine').style.display = 'none'; }
     $('formView').style.display = 'none'; $('doneView').style.display = '';
@@ -619,6 +823,131 @@ function copyId() {
   else toast(t);
 }
 function resetShop() { closeCheckout(); }
+function setAll(sel, v) { Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.textContent = v; }); }
+
+/* ---- 功能列：首頁／訂單狀態／訂單紀錄／關於賣場 ---- */
+var curView = 'home';
+function showView(v) {
+  curView = v;
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  Array.prototype.forEach.call(document.querySelectorAll('.view'), function (el) { el.classList.toggle('on', el.id === 'v-' + v); });
+  window.scrollTo(0, $('tabs').offsetTop);
+  if ((v === 'status' || v === 'history') && !my.loaded && !my.loading) loadMyOrders();
+  syncCartbar();
+}
+function syncCartbar() {
+  var n = cart.reduce(function (a, c) { return a + c.qty; }, 0);
+  document.querySelector('.cartbar').style.display = curView === 'home' || n ? '' : 'none';
+}
+
+/* ---- 我的訂單（訂單狀態／訂單紀錄） ----
+ * 有 LINE 登入：用 LINE 帳號查全部訂單，也會看到折價券。
+ * 沒有 LINE 登入：用這支手機下過的訂單（存在瀏覽器）＋手動輸入「手機＋訂單編號」查詢。 */
+var my = { loaded: false, loading: false, orders: [], coupon: null, err: '' };
+function savedOrders() { try { return JSON.parse(localStorage.getItem('youni_orders') || '[]'); } catch (e) { return []; } }
+function rememberOrder(id, phone) {
+  var list = savedOrders().filter(function (x) { return x.id !== id; });
+  list.unshift({ id: id, phone: phone });
+  try { localStorage.setItem('youni_orders', JSON.stringify(list.slice(0, 30))); } catch (e) {}
+}
+function useLineForOrders() { return lineRequired() && LIFF_CAPABLE; }
+function loadMyOrders() {
+  if (!shop) return;
+  var req;
+  if (useLineForOrders()) {
+    if (!liffReady || !lineProfile) { my.loaded = false; renderOrdersView(); return; }
+    req = { lineAccessToken: liff.getAccessToken() };
+  } else {
+    var saved = savedOrders();
+    if (!saved.length) { my.loaded = true; my.orders = []; renderOrdersView(); return; }
+    var byPhone = {};
+    saved.forEach(function (x) { (byPhone[x.phone] = byPhone[x.phone] || []).push(x.id); });
+    var phones = Object.keys(byPhone);
+    my.loading = true; renderOrdersView();
+    Promise.all(phones.map(function (ph) { return rpc('myOrders', { phone: ph, ids: byPhone[ph] }).then(null, function () { return { orders: [] }; }); }))
+      .then(function (rs) {
+        var seen = {}, all = [];
+        rs.forEach(function (r) { (r.orders || []).forEach(function (o) { if (!seen[o.id]) { seen[o.id] = 1; all.push(o); } }); });
+        all.sort(function (a, b) { return a.time < b.time ? 1 : -1; });
+        my.orders = all; my.loaded = true; my.loading = false; my.err = ''; renderOrdersView();
+      });
+    return;
+  }
+  my.loading = true; renderOrdersView();
+  rpc('myOrders', req).then(function (r) {
+    my.orders = r.orders || []; my.coupon = r.coupon; my.loaded = true; my.loading = false; my.err = '';
+    renderOrdersView(); updateCart();
+  }, function (e) { my.loading = false; my.err = e && e.message || String(e); renderOrdersView(); });
+}
+function lookupOrder() {
+  var ph = $('lkPhone').value.trim(), id = $('lkId').value.trim().toUpperCase();
+  if (!ph || !id) { toast('請輸入手機和訂單編號'); return; }
+  $('lkBtn').disabled = true;
+  rpc('myOrders', { phone: ph, ids: [id] }).then(function (r) {
+    $('lkBtn').disabled = false;
+    if (!r.orders.length) { toast('查不到這張訂單，請確認手機和訂單編號'); return; }
+    rememberOrder(id, ph); loadMyOrders(); toast('找到了！');
+  }, function (e) { $('lkBtn').disabled = false; toast(e.message || '查詢失敗'); });
+}
+var ACTIVE_ST = { '確認中': 1, '已出貨': 1 };
+function renderOrdersView() {
+  var active = my.orders.filter(function (o) { return ACTIVE_ST[o.status]; });
+  $('activeBadge').style.display = active.length ? '' : 'none';
+  $('activeBadge').textContent = active.length;
+  // 折價券
+  var cpH = '';
+  if (my.coupon) {
+    cpH = '<div class="coupon' + (my.coupon.usable ? '' : ' used') + '"><div class="amt">$' + my.coupon.amount + '</div><div class="d"><b>新會員折價券</b><br>' +
+      (my.coupon.usable ? '下次下單結帳時自動折抵 🎉' : my.coupon.used ? '已使用，謝謝您的支持 💕' : '送券的訂單已取消，這張券無法使用') + '</div></div>';
+  } else if (useLineForOrders() && lineProfile && shop.couponAmount > 0 && my.loaded && !my.orders.some(function (o) { return o.status !== '已取消'; })) {
+    cpH = '<div class="coupon"><div class="amt">🎁</div><div class="d">完成第一次下單就送 <b>$' + shop.couponAmount + ' 折價券</b>，第二次下單可以折抵！</div></div>';
+  }
+  $('couponBox').innerHTML = cpH;
+  var gate = '';
+  if (useLineForOrders() && !lineProfile) {
+    gate = lineLoading ? '<div class="empty">LINE 登入準備中…</div>' : !liffReady ? '<div class="empty">LINE 登入載入失敗，請重新整理頁面</div>' :
+      '<div class="sec" style="text-align:center"><p>用 LINE 登入就能看到您的訂單 📦</p><button class="btn-line" style="border:0;cursor:pointer;font-size:15px;padding:10px 22px" onclick="lineLogin(curView)">用 LINE 登入</button></div>';
+  }
+  var lookup = useLineForOrders() ? '' :
+    '<div class="sec lookup"><h2>🔎 查詢訂單</h2><p class="muted" style="margin:0 0 8px">在這支手機下的單會自動顯示；在別的裝置下的單，請輸入下單時的手機和訂單編號。</p>' +
+    '<div class="row"><input id="lkPhone" type="tel" placeholder="手機號碼" value="' + esc((savedOrders()[0] || {}).phone || '') + '"><input id="lkId" placeholder="訂單編號（YN 開頭）"><button class="btn" id="lkBtn" onclick="lookupOrder()">查詢</button></div></div>';
+  function listHtml(list, emptyText) {
+    if (gate) return gate;
+    if (my.loading && !my.orders.length) return '<div class="empty">訂單載入中…</div>';
+    if (my.err) return '<div class="empty">⚠️ ' + esc(my.err) + '<br><button class="btn ghost" style="margin-top:10px" onclick="loadMyOrders()">再試一次</button></div>';
+    return list.length ? list.map(orderHtml).join('') : '<div class="empty">' + emptyText + '</div>';
+  }
+  $('statusList').innerHTML = listHtml(active, '目前沒有進行中的訂單<br><button class="btn" style="margin-top:12px" onclick="showView(\'home\')">去逛逛 🛍️</button>') + (gate ? '' : lookup);
+  $('historyList').innerHTML = listHtml(my.orders, '還沒有訂單紀錄') + (gate ? '' : lookup);
+}
+function orderHtml(o) {
+  var steps = ['確認中', '已出貨', '完成訂單'], k = steps.indexOf(o.status);
+  var cls = o.status === '已出貨' ? 's2' : o.status === '完成訂單' ? 's3' : o.status === '已取消' ? 'x' : '';
+  var track = k < 0 ? '' : '<div class="track">' + steps.map(function (s, j) {
+    return (j ? '<div class="bar' + (j <= k ? ' on' : '') + '"></div>' : '') + '<div class="dot' + (j <= k ? ' on' : '') + '"><i>' + (j < k ? '✓' : j + 1) + '</i>' + s + '</div>';
+  }).join('') + '</div>';
+  var sub = o.items.reduce(function (a, it) { return a + it.subtotal; }, 0);
+  return '<div class="ord"><div class="oh"><b>' + esc(o.id) + '</b><span class="ost ' + cls + '">' + esc(o.status) + '</span><span class="t">' + esc(o.time) + '</span></div>' + track +
+    '<ul>' + o.items.map(function (it) { return '<li>' + esc(it.name) + (it.option ? '（' + esc(it.option) + '）' : '') + ' x' + it.qty + '</li>'; }).join('') + '</ul>' +
+    '<div class="sum">商品 $' + sub + (o.shipping ? '＋運費 $' + o.shipping : '') + (o.discount ? '－折價券 $' + o.discount : '') + '　合計 <b>$' + o.total + '</b></div>' +
+    (o.pickup || o.address ? '<div class="meta">🚚 ' + esc(o.pickup) + ' ' + esc(o.address) + '</div>' : '') +
+    (o.status === '已取消' && o.cancelReason ? '<div class="meta">取消原因：' + esc(o.cancelReason) + '</div>' : '') +
+    (o.status === '已出貨' ? '<div class="donebox"><span>取貨後確認商品沒問題，請按 👉</span><button class="btn" onclick="completeOrder(\'' + esc(o.id) + '\', this)">完成訂單</button></div>' : '') + '</div>';
+}
+function completeOrder(id, btn) {
+  if (!confirm('確認已經取貨、商品沒有問題了嗎？\n按「確定」後訂單會移到「訂單紀錄」。')) return;
+  var req = { id: id };
+  if (useLineForOrders()) req.lineAccessToken = liff.getAccessToken();
+  else req.phone = (savedOrders().filter(function (x) { return x.id === id; })[0] || {}).phone || '';
+  btn.disabled = true; btn.textContent = '處理中…';
+  rpc('completeOrder', req).then(function () {
+    my.orders.forEach(function (o) { if (o.id === id) o.status = '完成訂單'; });
+    renderOrdersView(); toast('✅ 訂單已完成，謝謝您的支持 💕');
+  }, function (e) { btn.disabled = false; btn.textContent = '完成訂單'; toast(e.message || '失敗，請再試一次'); });
+}
+function rpc(fn, arg) {
+  return api('POST', { action: fn, req: arg });
+}
 
 load();
 </script>
