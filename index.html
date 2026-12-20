@@ -173,7 +173,9 @@
 
   /* ===== 2026-12-20 改版：功能列／公告／新品／查詢／訂單狀態／關於賣場 ===== */
   .tabs { position:sticky; top:0; z-index:8; display:flex; background:#fff; border-bottom:1px solid var(--bd); box-shadow:0 2px 8px rgba(60,120,160,.08); }
-  .tabs button { flex:1; border:0; background:none; padding:9px 2px 7px; font:inherit; font-size:13px; font-weight:700; color:var(--mute); cursor:pointer; border-bottom:3px solid transparent; position:relative; line-height:1.25; }
+  .tabs { justify-content:center; }
+  .tabs button { max-width:170px; min-width:0; white-space:nowrap; } 
+  .tabs button { flex:1; border:0; background:none; padding:9px 2px 7px; font:inherit; font-size:12.5px; font-weight:700; color:var(--mute); cursor:pointer; border-bottom:3px solid transparent; position:relative; line-height:1.25; }
   .tabs button i { display:block; font-style:normal; font-size:19px; }
   .tabs button.on { color:var(--pink-d); border-bottom-color:var(--pink); }
   .tabs button .bd { position:absolute; top:4px; left:calc(50% + 8px); background:var(--red); color:#fff; font-size:10px; font-weight:800; min-width:16px; height:16px; line-height:16px; border-radius:8px; padding:0 4px; }
@@ -227,7 +229,8 @@
   .coupon { display:flex; align-items:center; gap:12px; border:2px dashed #f5a623; background:#fffaf0; border-radius:14px; padding:10px 14px; margin-bottom:12px; }
   .coupon .amt { font-size:26px; font-weight:900; color:var(--red); white-space:nowrap; }
   .coupon .d { font-size:13px; line-height:1.5; flex:1; }
-  .coupon.used { opacity:.55; filter:grayscale(1); }
+  .coupon.used { opacity:.6; filter:grayscale(1); }
+  .coupon .cplog { margin-top:6px; padding-top:6px; border-top:1px dashed #f5c97a; font-size:12px; color:var(--mute); line-height:1.6; }
   /* 結帳金額 */
   .fees { margin:10px 0 0; font-size:14px; }
   .fees .fr { display:flex; justify-content:space-between; padding:3px 0; color:var(--mute); }
@@ -246,6 +249,7 @@
   .social .ln { background:#06c755; } .social .fb { background:#1877f2; } .social .ig { background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4); }
   .donebox { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px dashed var(--bd); font-size:13px; color:var(--mute); }
   .donebox .btn { background:#06c755; padding:8px 18px; }
+  .donebox .btn.reorder { background:var(--pink); }
   .done .cpnew { background:#fffaf0; border:2px dashed #f5a623; border-radius:12px; padding:10px; margin:10px 0; font-size:14px; }
 </style>
 </head>
@@ -260,6 +264,7 @@
   <button type="button" data-v="home" class="on" onclick="showView('home')"><i>🏠</i>首頁</button>
   <button type="button" data-v="status" onclick="showView('status')"><i>📦</i>訂單狀態<span class="bd" id="activeBadge" style="display:none"></span></button>
   <button type="button" data-v="history" onclick="showView('history')"><i>🧾</i>訂單紀錄</button>
+  <button type="button" data-v="coupons" onclick="showView('coupons')"><i>🎟️</i>優惠券紀錄</button>
   <button type="button" data-v="about" onclick="showView('about')"><i>🏪</i>關於賣場</button>
 </nav>
 <div class="wrap">
@@ -276,7 +281,7 @@
     <div class="pop-row" id="popRow"></div>
   </div>
   <div id="newArr" class="popular newarr" style="display:none">
-    <h2>✨ 新品上架<small>小編最新上架</small></h2>
+    <h2>✨ 新品上架</h2>
     <div class="pop-row" id="newRow"></div>
   </div>
   <div class="sec" id="allSec">
@@ -294,13 +299,16 @@
  </div>
 
  <div class="view" id="v-status">
-  <div class="ok-tip">✅ 下單後，這裡出現您的訂單（<b>確認中／已出貨／完成訂單</b>）就表示<b>下單成功</b>囉！取貨確認沒問題後請按「完成訂單」。不用另外傳訊息，有其他問題再到 <a id="statusLine" href="#" target="_blank" rel="noopener">LINE 客服</a> 詢問就可以。</div>
-  <div id="couponBox"></div>
+  <div class="ok-tip">✅ 下單後，這裡出現您的訂單就表示下單成功囉！取貨確認沒問題後請按「完成訂單」。若有其他問題歡迎到 <a id="statusLine" href="https://line.me/R/ti/p/%40953xqpvb" target="_blank" rel="noopener">LINE 客服</a> 詢問哦~</div>
   <div id="statusList"></div>
  </div>
 
  <div class="view" id="v-history">
   <div id="historyList"></div>
+ </div>
+
+ <div class="view" id="v-coupons">
+  <div id="couponBox"></div>
  </div>
 
  <div class="view about" id="v-about">
@@ -333,7 +341,7 @@
       <li>💬 歡迎加入官方 LINE，有問題都可以問小編</li>
     </ul>
     <div class="social">
-      <a class="ln" href="https://tr.ee/OVKr9SFGj-" target="_blank" rel="noopener">LINE<small>加入官方賴</small></a>
+      <a class="ln" href="https://line.me/R/ti/p/%40953xqpvb" target="_blank" rel="noopener">LINE<small>加入官方賴</small></a>
       <a class="fb" href="https://www.facebook.com/61558825130226/" target="_blank" rel="noopener">Facebook<small>粉絲專頁</small></a>
       <a class="ig" href="https://www.instagram.com/costco_you.ni?lqvp=ZWh2YjR1aTF1dWpv" target="_blank" rel="noopener">Instagram<small>costco_you.ni</small></a>
     </div>
@@ -537,7 +545,9 @@ var hotIds = {}, newIds = {}, activeTag = '';
 function renderTagChips(products) {
   var count = {};
   products.forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
-  var tags = Object.keys(count).sort(function (a, b) { return count[b] - count[a]; });
+  // 先放後台設定的「商品分類」（有商品的才顯示），再放其他用過的標籤
+  var cats = (shop.categories || []).filter(function (t) { return count[t]; });
+  var tags = cats.concat(Object.keys(count).filter(function (t) { return cats.indexOf(t) < 0; }).sort(function (a, b) { return count[b] - count[a]; }));
   if (!tags.length) { $('tagChips').style.display = 'none'; return; }
   $('tagChips').style.display = '';
   $('tagChips').innerHTML = ['全部'].concat(tags).map(function (t, k) {
@@ -832,7 +842,7 @@ function showView(v) {
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function (el) { el.classList.toggle('on', el.id === 'v-' + v); });
   window.scrollTo(0, $('tabs').offsetTop);
-  if ((v === 'status' || v === 'history') && !my.loaded && !my.loading) loadMyOrders();
+  if ((v === 'status' || v === 'history' || v === 'coupons') && !my.loaded && !my.loading) loadMyOrders();
   syncCartbar();
 }
 function syncCartbar() {
@@ -879,15 +889,16 @@ function loadMyOrders() {
     renderOrdersView(); updateCart();
   }, function (e) { my.loading = false; my.err = e && e.message || String(e); renderOrdersView(); });
 }
-function lookupOrder() {
-  var ph = $('lkPhone').value.trim(), id = $('lkId').value.trim().toUpperCase();
+function lookupOrder(btn) {
+  var box = btn.parentNode;
+  var ph = box.querySelector('.lkPhone').value.trim(), id = box.querySelector('.lkId').value.trim().toUpperCase();
   if (!ph || !id) { toast('請輸入手機和訂單編號'); return; }
-  $('lkBtn').disabled = true;
+  btn.disabled = true;
   rpc('myOrders', { phone: ph, ids: [id] }).then(function (r) {
-    $('lkBtn').disabled = false;
+    btn.disabled = false;
     if (!r.orders.length) { toast('查不到這張訂單，請確認手機和訂單編號'); return; }
     rememberOrder(id, ph); loadMyOrders(); toast('找到了！');
-  }, function (e) { $('lkBtn').disabled = false; toast(e.message || '查詢失敗'); });
+  }, function (e) { btn.disabled = false; toast(e.message || '查詢失敗'); });
 }
 var ACTIVE_ST = { '確認中': 1, '已出貨': 1 };
 function renderOrdersView() {
@@ -895,30 +906,43 @@ function renderOrdersView() {
   $('activeBadge').style.display = active.length ? '' : 'none';
   $('activeBadge').textContent = active.length;
   // 折價券
-  var cpH = '';
-  if (my.coupon) {
-    cpH = '<div class="coupon' + (my.coupon.usable ? '' : ' used') + '"><div class="amt">$' + my.coupon.amount + '</div><div class="d"><b>新會員折價券</b><br>' +
-      (my.coupon.usable ? '下次下單結帳時自動折抵 🎉' : my.coupon.used ? '已使用，謝謝您的支持 💕' : '送券的訂單已取消，這張券無法使用') + '</div></div>';
-  } else if (useLineForOrders() && lineProfile && shop.couponAmount > 0 && my.loaded && !my.orders.some(function (o) { return o.status !== '已取消'; })) {
-    cpH = '<div class="coupon"><div class="amt">🎁</div><div class="d">完成第一次下單就送 <b>$' + shop.couponAmount + ' 折價券</b>，第二次下單可以折抵！</div></div>';
-  }
-  $('couponBox').innerHTML = cpH;
   var gate = '';
   if (useLineForOrders() && !lineProfile) {
     gate = lineLoading ? '<div class="empty">LINE 登入準備中…</div>' : !liffReady ? '<div class="empty">LINE 登入載入失敗，請重新整理頁面</div>' :
       '<div class="sec" style="text-align:center"><p>用 LINE 登入就能看到您的訂單 📦</p><button class="btn-line" style="border:0;cursor:pointer;font-size:15px;padding:10px 22px" onclick="lineLogin(curView)">用 LINE 登入</button></div>';
   }
   var lookup = useLineForOrders() ? '' :
-    '<div class="sec lookup"><h2>🔎 查詢訂單</h2><p class="muted" style="margin:0 0 8px">在這支手機下的單會自動顯示；在別的裝置下的單，請輸入下單時的手機和訂單編號。</p>' +
-    '<div class="row"><input id="lkPhone" type="tel" placeholder="手機號碼" value="' + esc((savedOrders()[0] || {}).phone || '') + '"><input id="lkId" placeholder="訂單編號（YN 開頭）"><button class="btn" id="lkBtn" onclick="lookupOrder()">查詢</button></div></div>';
+    '<div class="sec lookup"><h2>🔎 查詢訂單</h2>' +
+    '<div class="row"><input class="lkPhone" type="tel" placeholder="手機號碼" value="' + esc((savedOrders()[0] || {}).phone || '') + '"><input class="lkId" placeholder="訂單編號（YN 開頭）"><button class="btn lkBtn" onclick="lookupOrder(this)">查詢</button></div></div>';
   function listHtml(list, emptyText) {
     if (gate) return gate;
     if (my.loading && !my.orders.length) return '<div class="empty">訂單載入中…</div>';
     if (my.err) return '<div class="empty">⚠️ ' + esc(my.err) + '<br><button class="btn ghost" style="margin-top:10px" onclick="loadMyOrders()">再試一次</button></div>';
     return list.length ? list.map(orderHtml).join('') : '<div class="empty">' + emptyText + '</div>';
   }
-  $('statusList').innerHTML = listHtml(active, '目前沒有進行中的訂單<br><button class="btn" style="margin-top:12px" onclick="showView(\'home\')">去逛逛 🛍️</button>') + (gate ? '' : lookup);
-  $('historyList').innerHTML = listHtml(my.orders, '還沒有訂單紀錄') + (gate ? '' : lookup);
+  $('statusList').innerHTML = (gate ? '' : lookup) + listHtml(active, '目前沒有進行中的訂單<br><button class="btn" style="margin-top:12px" onclick="showView(\'home\')">去逛逛 🛍️</button>');
+  $('historyList').innerHTML = (gate ? '' : lookup) + listHtml(my.orders, '還沒有訂單紀錄');
+  // 優惠券紀錄
+  var amt = shop.couponAmount || 0, cpH = '';
+  var rule = '<div class="sec"><h2>🎁 LINE 新會員好禮</h2><p style="margin:0;font-size:14px;line-height:1.7">全新顧客加入 LINE 好友並完成第一次下單，送 <b style="color:var(--red)">$' + amt + ' 折價券</b>，第二次下單結帳時自動折抵。每人限領一次。</p></div>';
+  if (!amt) cpH = '<div class="empty">目前沒有優惠活動</div>';
+  else if (!useLineForOrders()) cpH = rule + '<div class="empty">優惠券要用 LINE 登入下單才能領取和查看喔</div>';
+  else if (!lineProfile) cpH = rule + gate.replace('就能看到您的訂單 📦', '就能看到您的優惠券 🎟️');
+  else if (my.loading && !my.loaded) cpH = '<div class="empty">載入中…</div>';
+  else if (my.err) cpH = '<div class="empty">⚠️ ' + esc(my.err) + '</div>';
+  else if (my.coupon) {
+    // 每張券一張卡片（取得／使用紀錄放在卡片裡），之後有別種優惠券也能一張張往下列
+    cpH = [my.coupon].map(function (c) {
+      var st = c.usable ? '可使用' : c.used ? '已使用' : '已失效';
+      return '<div class="coupon' + (c.usable ? '' : ' used') + '"><div class="amt">$' + c.amount + '</div><div class="d"><b>' + esc(c.title || '新會員折價券') + '</b>　<span class="ost ' + (c.usable ? 's3' : 'x') + '">' + st + '</span><br>' +
+        (c.usable ? '下次下單結帳時自動折抵 🎉' : c.used ? '謝謝您的支持 💕' : '送券的訂單已取消，這張券無法使用') +
+        '<div class="cplog">🎁 取得：' + esc((c.gotTime || '').slice(0, 10)) + (c.fromOrder ? '（訂單 ' + esc(c.fromOrder) + '）' : '') +
+        (c.usedOrder ? '<br>✅ 使用：' + esc((c.usedTime || '').slice(0, 10)) + '（訂單 ' + esc(c.usedOrder) + '）' : '') + '</div></div></div>';
+    }).join('');
+  } else if (!my.orders.some(function (o) { return o.status !== '已取消'; })) {
+    cpH = '<div class="coupon"><div class="amt">🎁</div><div class="d">完成第一次下單就送 <b>$' + amt + ' 折價券</b>，第二次下單可以折抵！</div></div>' + rule;
+  } else cpH = '<div class="empty">目前沒有優惠券<br><span style="font-size:13px">新會員折價券限全新顧客領取</span></div>';
+  $('couponBox').innerHTML = cpH;
 }
 function orderHtml(o) {
   var steps = ['確認中', '已出貨', '完成訂單'], k = steps.indexOf(o.status);
@@ -932,7 +956,31 @@ function orderHtml(o) {
     '<div class="sum">商品 $' + sub + (o.shipping ? '＋運費 $' + o.shipping : '') + (o.discount ? '－折價券 $' + o.discount : '') + '　合計 <b>$' + o.total + '</b></div>' +
     (o.pickup || o.address ? '<div class="meta">🚚 ' + esc(o.pickup) + ' ' + esc(o.address) + '</div>' : '') +
     (o.status === '已取消' && o.cancelReason ? '<div class="meta">取消原因：' + esc(o.cancelReason) + '</div>' : '') +
+    (o.status === '完成訂單' ? '<div class="donebox"><span>想再買一次？</span><button class="btn reorder" onclick="reorder(\'' + esc(o.id) + '\')">🔁 再次下單</button></div>' : '') +
     (o.status === '已出貨' ? '<div class="donebox"><span>取貨後確認商品沒問題，請按 👉</span><button class="btn" onclick="completeOrder(\'' + esc(o.id) + '\', this)">完成訂單</button></div>' : '') + '</div>';
+}
+/* 再次下單：把這張訂單的商品放回購物車，帶入上次的姓名／電話／取貨資料，直接打開結帳 */
+function reorder(id) {
+  var o = my.orders.filter(function (x) { return x.id === id; })[0]; if (!o) return;
+  var byId = {}; shop.products.forEach(function (p) { byId[p.id] = p; });
+  var miss = [];
+  cart = [];
+  o.items.forEach(function (it) {
+    var p = byId[it.pid];
+    if (!p || (p.options.length && p.options.indexOf(it.option) < 0)) { miss.push(it.name + (it.option ? '（' + it.option + '）' : '')); return; }
+    var hit = cart.filter(function (c) { return c.id === p.id && c.option === (p.options.length ? it.option : ''); })[0];
+    if (hit) hit.qty += it.qty; else cart.push({ id: p.id, name: p.name, option: p.options.length ? it.option : '', price: p.price, qty: it.qty });
+  });
+  updateCart();
+  if (!cart.length) { toast('這張訂單的商品目前都下架了 🥲'); return; }
+  if (o.name) $('fName').value = o.name;
+  if (o.phone) $('fPhone').value = o.phone;
+  if (o.pickup && Array.prototype.some.call($('fPickup').options, function (x) { return x.value === o.pickup; })) $('fPickup').value = o.pickup;
+  onPickupChange();
+  $('fAddr').value = o.address || '';
+  showView('home');
+  openCheckout();
+  if (miss.length) $('err').textContent = '以下商品已下架，沒有放進購物車：' + miss.join('、');
 }
 function completeOrder(id, btn) {
   if (!confirm('確認已經取貨、商品沒有問題了嗎？\n按「確定」後訂單會移到「訂單紀錄」。')) return;
