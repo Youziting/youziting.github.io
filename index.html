@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>優尼代購</title>
 <style>
   :root { --pink:#e0628a; --pink-d:#c74874; --sky:#def3fd; --sky-d:#b6def4; --bg:#f3faff; --ink:#2f2a28; --brown:#7a5236; --mute:#7b8790; --line:#06c755; --card:#fff; --bd:#d7ebf6; --yellow:#fff1a6; }
@@ -44,6 +44,9 @@
   .btn:disabled { opacity:.5; cursor:default; }
   .btn.ghost { background:#fff; color:var(--pink-d); border:1px solid var(--pink); }
   .cartbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--bd); padding:10px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 -4px 16px rgba(0,0,0,.05); }
+  .cartnote { position:fixed; left:12px; right:12px; bottom:76px; max-width:560px; max-height:40vh; overflow:auto; margin:0 auto; background:#fff8e6; border:1px solid #f0d48a; border-radius:12px; padding:10px 12px; display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.6; z-index:5; box-shadow:0 4px 16px rgba(0,0,0,.1); }
+  .cartnote > div { flex:1; }
+  .cartnote button { border:0; background:none; font-size:20px; line-height:1; padding:4px 6px; cursor:pointer; color:inherit; }
   .cartbar .sum { flex:1; font-size:15px; }
   .cartbar b { color:var(--pink-d); font-size:18px; }
   .modal { position:fixed; inset:0; background:rgba(30,50,65,.45); display:none; align-items:flex-end; justify-content:center; z-index:10; }
@@ -251,15 +254,66 @@
   .donebox .btn { background:#06c755; padding:8px 18px; }
   .donebox .btn.reorder { background:var(--pink); }
   .done .cpnew { background:#fffaf0; border:2px dashed #f5a623; border-radius:12px; padding:10px; margin:10px 0; font-size:14px; }
+  /* ===== 2026-12-25 改版：左上 Logo＋搜尋、公告列、手機底部功能列、分類圖示、點了才載入商品 ===== */
+  :root { --nav:0px; }
+  header { position:sticky; top:0; z-index:8; padding:8px 12px; text-align:left; border-bottom:2px solid var(--sky-d); }
+  .hd { max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:10px; }
+  .hd .home { display:flex; align-items:center; gap:8px; flex:0 0 auto; border:0; background:none; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:left; }
+  header .hd .logo { width:44px; height:44px; margin:0; border-width:2px; box-shadow:0 2px 6px rgba(60,120,160,.18); }
+  .hd .nm { display:block; font-size:17px; font-weight:900; letter-spacing:1px; line-height:1.25; white-space:nowrap; }
+  .hd .sl { display:block; font-size:11px; font-weight:700; color:var(--brown); white-space:nowrap; }
+  .hd .sl em { font-style:normal; color:var(--red); }
+  .hd form { flex:1; min-width:0; position:relative; margin:0; }
+  .hd form input { height:42px; border-radius:999px; padding:0 48px 0 16px; font-size:16px; border:2px solid var(--sky-d); -webkit-appearance:none; appearance:none; }
+  .hd form input:focus { outline:none; border-color:var(--pink); }
+  .hd form button { position:absolute; right:4px; top:4px; width:40px; height:34px; border:0; border-radius:999px; background:var(--pink); color:#fff; font-size:15px; cursor:pointer; }
+  /* 電腦：功能列自己一排，在公告上面 */
+  .tabs { position:static; margin:8px -12px -8px; border:0; box-shadow:none; background:#fff; }
+  .tabs button { padding:7px 9px 5px; font-size:14px; }
+  .annc { background:#fff0f5; border-bottom:1px solid #ffd3e1; }
+  .annc button { display:flex; align-items:center; gap:10px; width:100%; max-width:960px; margin:0 auto; padding:10px 14px; border:0; background:none; font:inherit; font-size:14px; color:var(--ink); text-align:left; cursor:pointer; }
+  .annc b { flex:0 0 auto; background:var(--pink); color:#fff; border-radius:999px; padding:2px 10px; font-size:12px; }
+  .annc .txt { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:600; }
+  .annc .more { flex:0 0 auto; font-size:12px; color:var(--pink-d); }
+  .cats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px 6px; align-items:start; }
+  .cats button { border:0; background:none; padding:0; font:inherit; font-size:12.5px; font-weight:700; line-height:1.3; color:var(--ink); cursor:pointer; min-width:0; overflow-wrap:anywhere; }
+  .cats i { display:flex; align-items:center; justify-content:center; width:56px; height:56px; margin:0 auto 5px; border-radius:18px; background:var(--sky); font-style:normal; font-size:28px; transition:transform .15s; }
+  .cats button:hover i { transform:translateY(-2px); }
+  .cats button:nth-child(3n+2) i { background:#ffe9f1; } .cats button:nth-child(3n) i { background:#fff6d6; }
+  .sec > h2 .all { float:right; border:0; background:none; font:inherit; font-size:13px; font-weight:700; color:var(--pink-d); cursor:pointer; padding:2px 0; }
+  .lsthead { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .lsthead h2 { flex:1; min-width:0; margin:0; font-size:17px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lsthead .back { border:1px solid var(--bd); background:#fff; border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; color:var(--ink); white-space:nowrap; }
+  .lsthead select { width:auto; border-radius:999px; font-size:13px; }
+  .card .img, .pop .img { overflow:hidden; }
+  .card .img img, .pop .img img { display:block; width:100%; height:100%; object-fit:cover; }
+  .grid .empty, .grid .morebox { grid-column:1/-1; }
+  .grid .morebox { text-align:center; padding:8px 0; }
+  .cartbar { z-index:6; bottom:var(--nav); }
+  .cartnote { z-index:7; bottom:calc(76px + var(--nav)); }
+  .toast { bottom:calc(80px + var(--nav)); }
+  @media (min-width:600px) { .cats { grid-template-columns:repeat(6,1fr); } }
+  @media (max-width:859px) {
+    :root { --nav:calc(58px + env(safe-area-inset-bottom, 0px)); }
+    .tabs { position:fixed; margin:0; top:auto; left:0; right:0; bottom:0; z-index:8; background:#fff; border-top:1px solid var(--bd); box-shadow:0 -2px 10px rgba(60,120,160,.1); padding-bottom:env(safe-area-inset-bottom, 0px); height:var(--nav); }
+    .tabs button { flex:1; max-width:none; padding:6px 0 4px; font-size:11.5px; border-bottom:0; border-top:3px solid transparent; }
+    .tabs button.on { border-top-color:var(--pink); }
+    .wrap { padding-bottom:190px; }
+  }
+  @media (max-width:380px) { .hd { gap:7px; } .hd .nm { font-size:15px; letter-spacing:0; } header .hd .logo { width:38px; height:38px; } }
 </style>
 </head>
 <body>
 <header>
-  <img class="logo" src="data:image/jpeg;base64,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" alt="優尼代購">
-  <div class="brandline"><b id="shopName">優尼代購</b></div>
-  <span class="ribbon">COSTCO 好市多優良代購</span>
-  <p class="hero">免會員也能買 <em>Costco</em></p>
-</header>
+ <div class="hd">
+  <button type="button" class="home" onclick="showView('home')" aria-label="回首頁">
+  <img alt="" class="logo" src="data:image/jpeg;base64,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">
+  <span><span class="nm" id="shopName">優尼代購</span><span class="sl">免會員買 <em>Costco</em></span></span></button>
+  <form onsubmit="submitSearch();return false" role="search">
+   <input id="q" type="search" placeholder="搜尋商品、品牌" aria-label="搜尋商品" autocomplete="off" enterkeyhint="search" onfocus="needCatalog()" oninput="onSearch()">
+   <button type="submit" aria-label="搜尋">🔍</button>
+  </form>
+ </div>
 <nav class="tabs" id="tabs">
   <button type="button" data-v="home" class="on" onclick="showView('home')"><i>🏠</i>首頁</button>
   <button type="button" data-v="status" onclick="showView('status')"><i>📦</i>訂單狀態<span class="bd" id="activeBadge" style="display:none"></span></button>
@@ -267,15 +321,16 @@
   <button type="button" data-v="coupons" onclick="showView('coupons')"><i>🎟️</i>優惠券紀錄</button>
   <button type="button" data-v="about" onclick="showView('about')"><i>🏪</i>關於賣場</button>
 </nav>
+</header>
+<div class="annc" id="newsSec" style="display:none"><button type="button" onclick="openNews()"><b>最新公告</b><span class="txt" id="newsTxt"></span><span class="more" id="newsMore">看全文 ›</span></button></div>
 <div class="wrap">
  <div class="view on" id="v-home">
-  <div id="newsSec" class="sec news-box" style="display:none">
-    <h2>📢 最新公告</h2>
-    <ul id="newsList"></ul>
+  <div id="homeMain">
+  <div class="sec" id="catSec" style="display:none">
+    <h2>🗂️ 商品分類<button type="button" class="all" onclick="openList('')">全部商品 ›</button></h2>
+    <div class="cats" id="catGrid"></div>
   </div>
-  <div id="giftBar" class="gift" style="display:none" onclick="showView('about')">
-    <span class="gi">🎁</span><span>新朋友加入 LINE 好友並完成第一次下單，送 <b>$<span id="giftAmt">20</span> 折價券</b>，第二次下單就能折抵！</span>
-  </div>
+  <div id="homeMsg" class="empty">載入中…</div>
   <div id="popular" class="popular" style="display:none">
     <h2>🔥 人氣商品<small id="popularSub"></small></h2>
     <div class="pop-row" id="popRow"></div>
@@ -284,17 +339,21 @@
     <h2>✨ 新品上架</h2>
     <div class="pop-row" id="newRow"></div>
   </div>
-  <div class="sec" id="allSec">
-    <h2>🛍️ 商品查詢</h2>
-    <div class="search">
-      <div class="sbox"><input id="q" type="search" placeholder="搜尋商品名稱、品牌…" oninput="applyFilter()" enterkeyhint="search"></div>
-      <select id="sortSel" onchange="applyFilter()">
+  <div id="giftBar" class="gift" style="display:none" onclick="showView('about')">
+    <span class="gi">🎁</span><span>新朋友加入 LINE 好友並完成第一次下單，送 <b>$<span id="giftAmt">20</span> 折價券</b>，第二次下單就能折抵！</span>
+  </div>
+  </div>
+  <div id="listMain" style="display:none">
+    <div class="lsthead">
+      <button type="button" class="back" onclick="showView('home')">‹ 首頁</button>
+      <h2 id="listTitle"></h2>
+      <select id="sortSel" aria-label="排序" onchange="applyFilter()">
         <option value="">預設排序</option><option value="new">最新上架</option><option value="low">價格低→高</option><option value="high">價格高→低</option>
       </select>
     </div>
     <div class="chipsel" id="tagChips" style="display:none"></div>
     <div class="resinfo" id="resInfo"></div>
-    <div id="grid" class="grid"><div class="empty">商品載入中…</div></div>
+    <div id="grid" class="grid"></div>
   </div>
  </div>
 
@@ -349,6 +408,7 @@
  </div>
 </div>
 
+<div class="cartnote" id="cartNote" style="display:none"><div><b>🛒 購物車有更新</b><div id="cartNoteText"></div></div><button type="button" onclick="showCartNote([])" aria-label="關閉">×</button></div>
 <div class="cartbar">
   <div class="sum">購物車 <span id="cartCount">0</span> 件　合計 <b>$<span id="cartTotal">0</span></b></div>
   <button class="btn" id="checkoutBtn" onclick="openCheckout()" disabled>去結帳</button>
@@ -405,6 +465,18 @@
   <div class="sheet" id="detailSheet"></div>
 </div>
 <div class="zoom" id="zoom" onclick="closeZoom()"><button type="button" onclick="closeZoom()">×</button><img id="zoomImg" alt=""></div>
+<div class="modal" id="doneModal">
+  <div class="sheet" style="text-align:center">
+    <h2>📦 訂單 <span id="doneLinkId"></span></h2>
+    <div id="doneLinkMsg" style="margin:10px 0 16px;line-height:1.7">取貨後確認商品沒問題，<br>按下面的按鈕就完成訂單囉！</div>
+    <button class="btn" id="doneBtn" onclick="doneFromLink()" style="width:100%">✅ 完成訂單</button>
+    <button class="btn ghost" id="doneLater" onclick="closeDoneLink()" style="width:100%;margin-top:8px">還沒取貨，晚點再按</button>
+  </div>
+</div>
+<div class="modal" id="newsModal" onclick="if(event.target===this)closeNews()">
+  <div class="sheet"><h2>📢 最新公告</h2><ul class="news-list" id="newsList"></ul>
+    <button class="btn ghost" style="width:100%;margin-top:14px" onclick="closeNews()">關閉</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -429,6 +501,58 @@ function api(method, payload, query) {
 
 var shop = null;
 var cart = []; // {id, name, option, price, qty, image}
+
+/* ======== 保留購物車：重新整理或關掉頁面再回來，還沒送出的商品都還在 ========
+   只存在顧客自己的瀏覽器裡；還原時一律用網站最新的商品資料核對（下架、規格、名稱、價格）。 */
+var CART_KEY = 'youni_cart', cartReady = false; // 還原完才開始存，避免先被空的購物車蓋掉
+function saveCart() {
+  if (!cartReady) return;
+  try {
+    if (cart.length) localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    else localStorage.removeItem(CART_KEY);
+  } catch (e) {}
+}
+function readSavedCart() {
+  try { var a = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function checkCart(items) {
+  var byId = {}, out = [], msgs = [];
+  catalog.forEach(function (p) { byId[p.id] = p; });
+  items.forEach(function (it) {
+    if (!it || !it.id) return;
+    var p = byId[it.id], option = String(it.option || ''), label = (it.name || '商品') + (option ? '（' + option + '）' : '');
+    if (!p) { msgs.push('「' + label + '」已下架，已從購物車移除'); return; }
+    if (p.options.length ? p.options.indexOf(option) < 0 : option) { msgs.push('「' + label + '」的規格有變動，請重新加入'); return; }
+    var qty = Math.min(999, Math.max(1, Math.floor(Number(it.qty) || 1)));
+    if (Number(it.price) !== p.price) msgs.push('「' + p.name + '」價格已更新：$' + it.price + ' → $' + p.price);
+    var hit = out.filter(function (c) { return c.id === p.id && c.option === option; })[0];
+    if (hit) hit.qty += qty; else out.push({ id: p.id, name: p.name, option: option, price: p.price, qty: qty });
+  });
+  return { items: out, msgs: msgs };
+}
+// 先直接顯示上次的購物車；全部商品載入後再核對（首頁不用等全部商品）
+function restoreCart() {
+  if (cartReady) return;
+  cart = readSavedCart().filter(function (c) { return c && c.id && c.qty > 0; });
+  cartReady = true;
+  if (cart.length) needCatalog().then(null, function () {});
+}
+function verifyCart() {
+  if (!cartReady || !cart.length || $('submitBtn').disabled) return;
+  var r = checkCart(cart);
+  cart = r.items; updateCart(); showCartNote(r.msgs);
+  if (!cart.length && $('doneView').style.display === 'none') closeCheckout();
+}
+function showCartNote(msgs) {
+  $('cartNoteText').innerHTML = msgs.map(function (m) { return '<div>' + esc(m) + '</div>'; }).join('');
+  $('cartNote').style.display = msgs.length ? '' : 'none';
+}
+// 同時開兩個分頁時，另一頁改了購物車（或已送出訂單），這一頁跟著更新
+window.addEventListener('storage', function (e) {
+  if (!cartReady || (e.key !== CART_KEY && e.key !== null) || $('submitBtn').disabled) return;
+  cart = catalog ? checkCart(readSavedCart()).items : readSavedCart(); updateCart();
+  if (!cart.length && $('doneView').style.display === 'none') closeCheckout();
+});
 
 /* ======== LINE 登入（後台「設定」填了 LIFF_ID 才會啟用）======== */
 var LIFF_CAPABLE = true; // GitHub Pages 頁才能用 LINE 登入；Apps Script 頁會引導顧客到正式下單頁
@@ -497,7 +621,9 @@ function restorePending() {
   try { p = JSON.parse(sessionStorage.getItem('youni_pending') || 'null'); sessionStorage.removeItem('youni_pending'); } catch (e) {}
   if (p && p.view) { showView(p.view); return; }
   if (!p || !p.cart || !p.cart.length) return;
-  cart = p.cart; updateCart();
+  if (!cart.length) { cart = p.cart; needCatalog().then(null, function () {}); } // 平常已由 restoreCart 還原
+  updateCart();
+  if (!cart.length) return;
   Object.keys(p.form || {}).forEach(function (k) { if (p.form[k]) $(k).value = p.form[k]; });
   onPickupChange();
   openCheckout();
@@ -508,13 +634,52 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function toast(t) { var el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { el.style.display = 'none'; }, 1600); }
 function safeUrl(u) { return /^(https:\/\/|data:image\/)/i.test(u || '') ? u : ''; }
 
+/* ======== 載入：首頁只拿分類、公告、人氣、新品；點分類或搜尋時才拿全部商品 ======== */
+var catalog = null, catalogP = null, fresh = false; // catalog：全部商品（還沒載入是 null）
+var HOME_KEY = 'youni_home';
+function fetchHome() { return api('GET', null, { api: 'home' }); }
+function fetchAll() { return api('GET'); }
 function load() {
-  api('GET').then(render, function (e) {
-    $('grid').innerHTML = '<div class="empty">載入失敗：' + esc(e.message) + '</div>';
+  // 來過的顧客先看到上次的首頁，同時在背景更新
+  try { var old = JSON.parse(localStorage.getItem(HOME_KEY) || 'null'); if (old && old.info && Date.now() - old.t < 3 * 86400000) paintHome(old.info); } catch (e) {}
+  fetchHome().then(function (info) {
+    if (!info || !info.products) throw new Error('舊版');
+    return info;
+  }).then(null, function () { // Code.gs 還沒換成新版，或暫時連不上：改用原本的方式載入
+    return fetchAll().then(function (info) { catalog = info.products; return info; });
+  }).then(function (info) {
+    fresh = true;
+    try { localStorage.setItem(HOME_KEY, JSON.stringify({ t: Date.now(), info: homePart(info) })); } catch (e) {}
+    paintHome(info);
+    startOnce();
+  }, function (e) {
+    if (shop) return; // 已經有上次的畫面
+    $('homeMsg').innerHTML = '載入失敗：' + esc(e.message) + '<br><button class="btn ghost" style="margin-top:10px" onclick="location.reload()">再試一次</button>';
   });
 }
-
-function render(info) {
+function homePart(info) {
+  var keep = {}, out = {};
+  (info.popular || []).concat(info.newArrivals || []).forEach(function (x) { keep[x.id] = 1; });
+  Object.keys(info).forEach(function (k) { out[k] = info[k]; });
+  out.products = info.products.filter(function (p) { return keep[p.id]; });
+  return out;
+}
+/* 全部商品：第一次用到才載入，之後都用同一份 */
+function needCatalog() {
+  if (catalog) return Promise.resolve(catalog);
+  if (!catalogP) {
+    catalogP = fetchAll().then(function (info) { catalog = info.products; verifyCart(); return catalog; });
+    catalogP.then(null, function () { catalogP = null; });
+  }
+  return catalogP;
+}
+function findProduct(id) {
+  var hit = null;
+  (catalog || []).concat(shop ? shop.products : []).some(function (p) { if (p.id === id) { hit = p; return true; } });
+  return hit;
+}
+function paintHome(info) {
+  var first = !shop;
   shop = info;
   if (info.shopName) { document.title = info.shopName; $('shopName').textContent = info.shopName; }
   if (info.notice) { $('notice').textContent = info.notice; $('notice').style.display = 'block'; }
@@ -524,73 +689,141 @@ function render(info) {
   $('giftAmt').textContent = info.couponAmount || 0;
   $('giftBar').style.display = info.couponAmount > 0 && lineRequired() ? '' : 'none';
   $('giftSec').style.display = info.couponAmount > 0 && lineRequired() ? '' : 'none';
-  if (!shipFee()) $('shipRow').style.display = 'none';
-  $('fPickup').innerHTML = info.pickupMethods.map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
-  try { var saved = JSON.parse(localStorage.getItem('youni_customer') || '{}'); ['fName','fPhone','fAddr'].forEach(function (k) { if (saved[k]) $(k).value = saved[k]; }); if (saved.fPickup) $('fPickup').value = saved.fPickup; } catch (e) {}
-  onPickupChange();
-  initLine();
+  $('shipRow').style.display = shipFee() ? '' : 'none';
+  var ph = info.pickupMethods.map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
+  if ($('fPickup').dataset.h !== ph) { var was = $('fPickup').value; $('fPickup').innerHTML = ph; $('fPickup').dataset.h = ph; if (was && info.pickupMethods.indexOf(was) >= 0) $('fPickup').value = was; }
+  if (first) {
+    try { var saved = JSON.parse(localStorage.getItem('youni_customer') || '{}'); ['fName','fPhone','fAddr'].forEach(function (k) { if (saved[k]) $(k).value = saved[k]; }); if (saved.fPickup && info.pickupMethods.indexOf(saved.fPickup) >= 0) $('fPickup').value = saved.fPickup; } catch (e) {}
+    onPickupChange();
+    restoreCart();
+  }
   renderNews(info.news || []);
+  renderCats(info.categories || []);
   hotIds = renderPopular(info);
   newIds = renderNewArrivals(info);
-  renderTagChips(info.products);
+  var none = $('popular').style.display === 'none' && $('newArr').style.display === 'none';
+  $('homeMsg').style.display = none ? '' : 'none';
+  $('homeMsg').textContent = none ? (fresh ? '商品準備中，敬請期待 💕' : '載入中…') : '';
   updateCart();
   renderOrdersView();
-  if (!info.products.length) { $('grid').innerHTML = '<div class="empty">目前沒有上架商品，敬請期待 💕</div>'; return; }
-  applyFilter();
+}
+/* 只做一次的事：LINE 登入、網址帶的商品或完成訂單 */
+function startOnce() {
+  initLine();
+  try { var dq = new URLSearchParams(location.search); showDoneLink({ done: dq.get('done'), k: dq.get('k') }); } catch (e) {}
   openFromHash();
 }
 
+/* ---- 商品分類小圖示：照分類名稱自動配 ---- */
+var CAT_ICONS = [
+  [/嬰|幼|童|母親|媽媽|寶寶/, '🍼'], [/寵|貓|狗/, '🐾'], [/保健|護理|維他命|健康/, '💊'], [/美妝|保養|彩妝|洗髮|沐浴/, '💄'],
+  [/黃金|珠寶|飾品|女生|女裝|包包/, '👜'], [/男生|男裝|衣|服飾|穿著/, '👕'], [/鞋|襪/, '👟'], [/運動|健身/, '🏋️'], [/戶外|旅行|露營/, '🏕️'],
+  [/家電|影音|3C|電器/i, '📺'], [/玩具|娛樂|收藏|遊戲/, '🧸'], [/冷凍|冷藏/, '🧊'], [/生鮮|肉|海鮮/, '🥩'], [/水果|蔬/, '🍎'],
+  [/咖啡|茶|飲/, '☕'], [/泡麵|麵|米/, '🍜'], [/美食|伴手禮|零食|餅乾|甜點|食品/, '🍪'], [/清潔|洗衣/, '🧼'], [/居家|生活|日用|家居/, '🏠'],
+  [/廚/, '🍳'], [/文具|辦公/, '✏️'], [/車/, '🚗'], [/節|禮/, '🎁']
+];
+function catIcon(t) { for (var i = 0; i < CAT_ICONS.length; i++) if (CAT_ICONS[i][0].test(t)) return CAT_ICONS[i][1]; return '🛍️'; }
+function renderCats(cats) {
+  $('catSec').style.display = cats.length ? '' : 'none';
+  $('catGrid').innerHTML = cats.map(function (t) {
+    return '<button type="button" data-t="' + esc(t) + '" onclick="openList(this.dataset.t)"><i>' + catIcon(t) + '</i>' + esc(t).replace(/\//g, '/<wbr>') + '</button>';
+  }).join('');
+}
+
 /* ---- 商品查詢／篩選 ---- */
-var hotIds = {}, newIds = {}, activeTag = '';
+var hotIds = {}, newIds = {}, activeTag = '', listOpen = false, listMax = 40, searchT = 0;
+var PAGE = 40; // 一次顯示幾個
+function openList(tag) { $('q').value = ''; activeTag = tag || ''; enterList(); }
+function enterList(fromBack) {
+  if (curView !== 'home') showTab('home');
+  listOpen = true; listMax = PAGE;
+  $('homeMain').style.display = 'none'; $('listMain').style.display = '';
+  if (!fromBack) {
+    var st = { list: 1, tag: activeTag, q: $('q').value };
+    try { if (history.state && history.state.list) history.replaceState(st, ''); else history.pushState(st, ''); } catch (e) {}
+  }
+  window.scrollTo(0, 0);
+  applyFilter();
+}
+function leaveList(fromBack) {
+  if (!listOpen) return;
+  listOpen = false; activeTag = ''; $('q').value = ''; $('sortSel').value = ''; clearTimeout(searchT);
+  $('listMain').style.display = 'none'; $('homeMain').style.display = '';
+  if (!fromBack && history.state && history.state.list) history.back();
+}
+function onSearch() {
+  clearTimeout(searchT);
+  searchT = setTimeout(function () {
+    if ($('q').value.trim()) { if (!listOpen) activeTag = ''; enterList(); }
+    else if (listOpen && activeTag) enterList();
+    else leaveList();
+  }, 350);
+}
+function submitSearch() {
+  clearTimeout(searchT);
+  if (!$('q').value.trim()) { $('q').focus(); return; }
+  if (!listOpen) activeTag = '';
+  $('q').blur(); enterList();
+}
 function renderTagChips(products) {
   var count = {};
   products.forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
   // 先放後台設定的「商品分類」（有商品的才顯示），再放其他用過的標籤
-  var cats = (shop.categories || []).filter(function (t) { return count[t]; });
+  var cats = (shop.categories || []).filter(function (t) { return count[t] || t === activeTag; });
   var tags = cats.concat(Object.keys(count).filter(function (t) { return cats.indexOf(t) < 0; }).sort(function (a, b) { return count[b] - count[a]; }));
-  if (!tags.length) { $('tagChips').style.display = 'none'; return; }
-  $('tagChips').style.display = '';
+  $('tagChips').style.display = tags.length ? '' : 'none';
   $('tagChips').innerHTML = ['全部'].concat(tags).map(function (t, k) {
     var v = k ? t : '';
-    return '<button type="button" class="' + (v === activeTag ? 'on' : '') + '" data-t="' + esc(v) + '" onclick="pickTag(this.dataset.t)">' + esc(t) + (k ? '' : '') + '</button>';
+    return '<button type="button" class="' + (v === activeTag ? 'on' : '') + '" data-t="' + esc(v) + '" onclick="pickTag(this.dataset.t)">' + (k ? catIcon(t) + ' ' : '') + esc(t) + '</button>';
   }).join('');
+  var on = $('tagChips').querySelector('.on');
+  if (on) $('tagChips').scrollLeft = on.offsetLeft - $('tagChips').offsetLeft - 20;
 }
-function pickTag(t) {
-  activeTag = activeTag === t ? '' : t;
-  Array.prototype.forEach.call($('tagChips').children, function (b) { b.classList.toggle('on', b.dataset.t === activeTag); });
-  applyFilter();
-}
+function pickTag(t) { activeTag = t; enterList(); }
 function applyFilter() {
-  if (!shop) return;
-  var q = $('q').value.trim().toLowerCase(), sort = $('sortSel').value;
-  var words = q.split(/\s+/).filter(Boolean);
-  var list = shop.products.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) {
-    var p = x.p;
+  if (!listOpen) return;
+  var q = $('q').value.trim();
+  $('listTitle').textContent = q ? '搜尋「' + q + '」' : activeTag ? catIcon(activeTag) + ' ' + activeTag : '全部商品';
+  if (!catalog) {
+    $('resInfo').textContent = '';
+    $('grid').innerHTML = '<div class="empty">商品載入中，請稍候幾秒…</div>';
+    needCatalog().then(applyFilter, function (e) {
+      if (listOpen) $('grid').innerHTML = '<div class="empty">載入失敗：' + esc(e.message) + '<br><button class="btn ghost" style="margin-top:10px" onclick="applyFilter()">再試一次</button></div>';
+    });
+    return;
+  }
+  renderTagChips(catalog);
+  var sort = $('sortSel').value, words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  var list = catalog.filter(function (p) {
     if (activeTag && (p.tags || []).indexOf(activeTag) < 0) return false;
     if (!words.length) return true;
     var hay = [p.name, p.brand, (p.tags || []).join(' '), p.description].join(' ').toLowerCase();
     return words.every(function (w) { return hay.indexOf(w) >= 0; });
   });
-  if (sort === 'low') list.sort(function (a, b) { return a.p.price - b.p.price; });
-  else if (sort === 'high') list.sort(function (a, b) { return b.p.price - a.p.price; });
-  else if (sort === 'new') list.sort(function (a, b) { return (b.p.created || 0) - (a.p.created || 0); });
-  var filtered = words.length || activeTag;
-  $('resInfo').textContent = filtered ? '找到 ' + list.length + ' 個商品' + (activeTag ? '（分類：' + activeTag + '）' : '') : '共 ' + list.length + ' 個商品';
-  $('grid').innerHTML = list.length ? list.map(function (x) { return cardHtml(x.p, x.i); }).join('') :
-    '<div class="empty">找不到符合的商品 🥲<br><button class="btn ghost" style="margin-top:10px" onclick="clearFilter()">清除搜尋條件</button></div>';
+  if (sort === 'low') list.sort(function (a, b) { return a.price - b.price; });
+  else if (sort === 'high') list.sort(function (a, b) { return b.price - a.price; });
+  else if (sort === 'new') list.sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+  $('resInfo').textContent = '共 ' + list.length + ' 個商品' + (q && activeTag ? '（分類：' + activeTag + '）' : '');
+  $('grid').innerHTML = !catalog.length ? '<div class="empty">商品準備中，敬請期待 💕</div>' :
+    list.length ? list.slice(0, listMax).map(cardHtml).join('') +
+      (list.length > listMax ? '<div class="morebox"><button class="btn ghost" onclick="listMax+=PAGE;applyFilter()">顯示更多（還有 ' + (list.length - listMax) + ' 個）</button></div>' : '') :
+    q ? '<div class="empty">找不到符合的商品 🥲<br><button class="btn ghost" style="margin-top:10px" onclick="openList(\'\')">看全部商品</button></div>' :
+    '<div class="empty">這個分類的商品準備中 💕</div>';
 }
-function clearFilter() { $('q').value = ''; $('sortSel').value = ''; activeTag = ''; renderTagChips(shop.products); applyFilter(); }
-function cardHtml(p, i) {
-    var imgs = imagesOf(p), img = imgs[0] || '';
-    return '<div class="card" id="card' + i + '" onclick="openDetail(' + i + ')">' + (hotIds[p.id] ? '<span class="hot">🔥 人氣</span>' : '') + (newIds[p.id] ? '<span class="newtag">NEW</span>' : '') +
-      '<div class="imgwrap"><div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
+/* 列表用小圖就好（雲端硬碟可以指定大小），比較快 */
+function thumb(u) { return String(u || '').replace(/(drive\.google\.com\/thumbnail\?.*sz=)w\d+/, '$1w400'); }
+function imgTag(u) { return '<div class="img">' + (u ? '<img src="' + esc(thumb(u)) + '" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' : '') + '</div>'; }
+function cardHtml(p) {
+    var imgs = imagesOf(p), id = esc(p.id);
+    return '<div class="card" data-id="' + id + '" onclick="openDetail(this.dataset.id)">' + (hotIds[p.id] ? '<span class="hot">🔥 人氣</span>' : '') + (newIds[p.id] ? '<span class="newtag">NEW</span>' : '') +
+      '<div class="imgwrap">' + imgTag(imgs[0]) +
       (imgs.length > 1 ? '<span class="nimg">📷 ' + imgs.length + '</span>' : '') + '</div>' +
       '<div class="body"><h3>' + esc(p.name) + '</h3>' +
       (hasOrig(p) ? '<div class="cmp"><s>原價 $' + p.costcoPrice + '</s><span class="fee">省 $' + (p.costcoPrice - p.price) + '</span></div>' : '') +
       '<div class="price"><small>代購價</small>$' + p.price + '</div>' +
       ((p.tags || []).length ? '<div class="tags">' + p.tags.slice(0, 3).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '<span class="more">查看詳情 ›</span>' +
-      '<button class="btn add" onclick="event.stopPropagation();quickAdd(' + i + ')">' + (p.options.length ? '選規格' : '加入購物車') + '</button>' +
+      '<button class="btn add" data-id="' + id + '" onclick="event.stopPropagation();quickAdd(this.dataset.id)">' + (p.options.length ? '選規格' : '加入購物車') + '</button>' +
       '</div></div>';
 }
 
@@ -598,10 +831,10 @@ function cardHtml(p, i) {
 /* 原價（劃線價）：小編填的原價比代購價高才顯示 */
 function hasOrig(p) { return p.costcoPrice > 0 && p.costcoPrice > p.price; }
 function imagesOf(p) { return (p.images && p.images.length ? p.images : [p.image]).map(safeUrl).filter(Boolean); }
-var detailIdx = -1;
-function openDetail(i, fromHash) {
-  var p = shop.products[i]; if (!p) return;
-  detailIdx = i;
+var detailP = null;
+function openDetail(id, fromHash) {
+  var p = findProduct(id); if (!p) return;
+  detailP = p;
   var imgs = imagesOf(p);
   var h = '<div class="dv-top"><button class="dv-close" onclick="closeDetail()" aria-label="關閉">×</button></div>' +
     '<div class="gal" id="gal" onscroll="onGal()">' + (imgs.length ? imgs.map(function (u, k) { return '<img src="' + esc(u) + '" alt="" loading="' + (k ? 'lazy' : 'eager') + '" onclick="zoomImg(' + k + ')">'; }).join('') : '<div class="noimg"></div>') + '</div>' +
@@ -623,17 +856,49 @@ function openDetail(i, fromHash) {
 }
 function closeDetail(viaPop) {
   if (!$('detail').classList.contains('show')) return;
-  $('detail').classList.remove('show'); detailIdx = -1;
+  $('detail').classList.remove('show'); detailP = null;
   if (!viaPop) { if (history.state && history.state.detail) history.back(); else try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 }
-window.addEventListener('popstate', function () {
+window.addEventListener('popstate', function (e) {
   if ($('zoom').classList.contains('show')) { $('zoom').classList.remove('show'); }
-  closeDetail(true);
+  closeDetail(true); closeNews();
+  var st = e.state;
+  if (st && st.list) {
+    if (!listOpen || curView !== 'home') { activeTag = st.tag || ''; $('q').value = st.q || ''; enterList(true); }
+  } else if (!(st && st.detail)) leaveList(true);
 });
+/* ---- 出貨 LINE 訊息的「完成訂單」連結：網址?done=訂單編號&k=驗證碼 ---- */
+var doneLink = null;
+function showDoneLink(q) {
+  if (!q || !q.done || !q.k) return;
+  doneLink = { id: String(q.done).toUpperCase(), token: String(q.k) };
+  $('doneLinkId').textContent = doneLink.id;
+  $('doneModal').classList.add('show');
+}
+function closeDoneLink() {
+  $('doneModal').classList.remove('show');
+  if (doneLink && doneLink.finished) { showView('status'); }
+}
+function doneFromLink() {
+  var btn = $('doneBtn');
+  btn.disabled = true; btn.textContent = '處理中…';
+  rpc('completeOrder', { id: doneLink.id, token: doneLink.token }).then(function () {
+    doneLink.finished = true;
+    $('doneLinkMsg').innerHTML = '🎉 訂單已完成，謝謝您的支持 💕<br>期待下次再為您代購！';
+    btn.style.display = 'none';
+    $('doneLater').textContent = '關閉';
+    if (my && my.orders) my.orders.forEach(function (o) { if (o.id === doneLink.id) o.status = '完成訂單'; });
+    try { renderOrdersView(); } catch (e) {}
+  }, function (e) {
+    btn.disabled = false; btn.textContent = '✅ 完成訂單';
+    $('doneLinkMsg').textContent = '⚠️ ' + ((e && e.message) || '失敗，請再試一次');
+  });
+}
 function openFromHash() {
   var m = /#p=([^&]+)/.exec(location.hash); if (!m) return;
   var id = decodeURIComponent(m[1]);
-  shop.products.forEach(function (p, i) { if (p.id === id) openDetail(i, true); });
+  if (findProduct(id)) { openDetail(id, true); return; }
+  needCatalog().then(function () { if (findProduct(id)) openDetail(id, true); else toast('這個商品目前沒有上架'); }, function () {});
 }
 function onGal() {
   var g = $('gal'); if (!g || !$('dots')) return;
@@ -642,37 +907,45 @@ function onGal() {
   Array.prototype.forEach.call($('thumbs').children, function (d, j) { d.className = j === k ? 'on' : ''; });
 }
 function goImg(k) { var g = $('gal'); g.scrollTo({ left: g.clientWidth * k, behavior: 'smooth' }); }
-function zoomImg(k) { var p = shop.products[detailIdx]; $('zoomImg').src = imagesOf(p)[k]; $('zoom').classList.add('show'); }
+function zoomImg(k) { var p = detailP; $('zoomImg').src = imagesOf(p)[k]; $('zoom').classList.add('show'); }
 function closeZoom() { $('zoom').classList.remove('show'); }
 function stepQty(d) { var q = $('dvQty'); q.value = Math.max(1, (Math.floor(Number(q.value)) || 1) + d); }
 function addFromDetail() {
-  var p = shop.products[detailIdx];
+  var p = detailP;
   var option = p.options.length ? $('dvOpt').value : '';
   if (p.options.length && !option) { toast('請先選擇規格'); $('dvOpt').focus(); return; }
   addItem(p, option, Math.max(1, Math.floor(Number($('dvQty').value) || 1)));
   closeDetail();
 }
-function quickAdd(i) {
-  var p = shop.products[i];
-  if (p.options.length) { openDetail(i); return; }
+function quickAdd(id) {
+  var p = findProduct(id); if (!p) return;
+  if (p.options.length) { openDetail(id); return; }
   addItem(p, '', 1);
 }
 
+var newsT = 0;
 function renderNews(list) {
-  if (!list.length) { $('newsSec').style.display = 'none'; return; }
+  clearInterval(newsT);
+  $('newsSec').style.display = list.length ? '' : 'none';
+  if (!list.length) return;
   $('newsList').innerHTML = list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-  $('newsSec').style.display = '';
+  var k = 0, show = function () { $('newsTxt').textContent = String(list[k]).replace(/\s*\n\s*/g, '　'); };
+  $('newsMore').textContent = list.length > 1 ? '全部 ' + list.length + ' 則 ›' : '看全文 ›';
+  show();
+  if (list.length > 1) newsT = setInterval(function () { k = (k + 1) % list.length; show(); }, 5000);
 }
+function openNews() { $('newsModal').classList.add('show'); }
+function closeNews() { $('newsModal').classList.remove('show'); }
 function renderNewArrivals(info) {
   var idx = {}, out = {};
   info.products.forEach(function (p, i) { idx[p.id] = i; });
   var list = (info.newArrivals || []).filter(function (x) { return idx[x.id] != null; });
   if (!list.length) { $('newArr').style.display = 'none'; return out; }
   $('newRow').innerHTML = list.map(function (x) {
-    var i = idx[x.id], p = info.products[i], img = imagesOf(p)[0] || '';
+    var p = info.products[idx[x.id]], img = imagesOf(p)[0] || '';
     out[x.id] = true;
-    return '<button class="pop" onclick="openDetail(' + i + ')"><span class="rk new">' + (x.pinned ? '⭐ 小編推' : 'NEW') + '</span>' +
-      '<div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
+    return '<button class="pop" data-id="' + esc(p.id) + '" onclick="openDetail(this.dataset.id)"><span class="rk new">' + (x.pinned ? '⭐ 小編推' : 'NEW') + '</span>' +
+      imgTag(img) +
       '<div class="nm">' + esc(p.name) + '</div>' + (hasOrig(p) ? '<div class="cp"><s>原價 $' + p.costcoPrice + '</s></div>' : '') + '<div class="pr">$' + p.price + '</div></button>';
   }).join('');
   $('newArr').style.display = '';
@@ -685,11 +958,11 @@ function renderPopular(info) {
   if (!list.length) { $('popular').style.display = 'none'; return hot; }
   var rank = 0;
   $('popRow').innerHTML = list.map(function (x) {
-    var i = idx[x.id], p = info.products[i], img = imagesOf(p)[0] || '';
+    var p = info.products[idx[x.id]], img = imagesOf(p)[0] || '';
     hot[x.id] = true;
     var badge = x.pinned ? '<span class="rk pin">⭐ 推薦</span>' : (++rank, '<span class="rk r' + rank + '">' + (rank === 1 ? '👑 ' : '') + 'TOP ' + rank + '</span>');
-    return '<button class="pop" onclick="openDetail(' + i + ')">' + badge +
-      '<div class="img" style="' + (img ? 'background-image:url(\'' + esc(img) + '\')' : '') + '"></div>' +
+    return '<button class="pop" data-id="' + esc(p.id) + '" onclick="openDetail(this.dataset.id)">' + badge +
+      imgTag(img) +
       '<div class="nm">' + esc(p.name) + '</div>' + (hasOrig(p) ? '<div class="cp"><s>原價 $' + p.costcoPrice + '</s></div>' : '') + '<div class="pr">$' + p.price + '</div></button>';
   }).join('');
   $('popularSub').textContent = info.popularMonth ? '依 ' + info.popularMonth + '銷量排行' : '';
@@ -718,6 +991,7 @@ function updateCart() {
   $('cpRow').style.display = cp ? '' : 'none'; $('sumCp').textContent = cp;
   $('sumTotal').textContent = t + ship - cp;
   $('checkoutBtn').disabled = !n;
+  saveCart();
   syncCartbar();
   $('cartList').innerHTML = cart.map(function (c, i) {
     return '<div class="ci"><div class="n">' + esc(c.name) + (c.option ? '<br><span class="muted">' + esc(c.option) + '</span>' : '') + '</div>' +
@@ -838,16 +1112,20 @@ function setAll(sel, v) { Array.prototype.forEach.call(document.querySelectorAll
 /* ---- 功能列：首頁／訂單狀態／訂單紀錄／關於賣場 ---- */
 var curView = 'home';
 function showView(v) {
+  if (v === 'home') leaveList();
+  showTab(v);
+}
+function showTab(v) {
   curView = v;
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function (el) { el.classList.toggle('on', el.id === 'v-' + v); });
-  window.scrollTo(0, $('tabs').offsetTop);
+  window.scrollTo(0, 0);
   if ((v === 'status' || v === 'history' || v === 'coupons') && !my.loaded && !my.loading) loadMyOrders();
   syncCartbar();
 }
 function syncCartbar() {
   var n = cart.reduce(function (a, c) { return a + c.qty; }, 0);
-  document.querySelector('.cartbar').style.display = curView === 'home' || n ? '' : 'none';
+  document.querySelector('.cartbar').style.display = n ? '' : 'none';
 }
 
 /* ---- 我的訂單（訂單狀態／訂單紀錄） ----
@@ -962,7 +1240,8 @@ function orderHtml(o) {
 /* 再次下單：把這張訂單的商品放回購物車，帶入上次的姓名／電話／取貨資料，直接打開結帳 */
 function reorder(id) {
   var o = my.orders.filter(function (x) { return x.id === id; })[0]; if (!o) return;
-  var byId = {}; shop.products.forEach(function (p) { byId[p.id] = p; });
+  if (!catalog) { toast('商品載入中，請稍候…'); needCatalog().then(function () { reorder(id); }, function (e) { toast(e.message); }); return; }
+  var byId = {}; catalog.forEach(function (p) { byId[p.id] = p; });
   var miss = [];
   cart = [];
   o.items.forEach(function (it) {
